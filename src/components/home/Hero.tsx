@@ -26,7 +26,7 @@ function Strands() {
   );
 }
 
-const BADGE = { ku: 'هەولێر، هەرێمی کوردستان', en: 'Erbil, Kurdistan Region', ar: 'أربيل، إقليم كوردستان' };
+const BADGE = { ku: 'هەولێر، هەرێمی کوردستان', en: 'Erbil, Kurdistan Region', ar: 'أربيل، إقليم كوردستان', tr: 'Erbil, Kürdistan Bölgesi' };
 
 export default function Hero() {
   const { lang } = useLang();
@@ -37,7 +37,7 @@ export default function Hero() {
       ? `${home.hero.headlineKu1} ${home.hero.headlineKu2}`
       : lang === 'ar'
         ? 'تيم خدمة كردستان'
-        : 'Kurdistan Service Team';
+        : 'Kurdistan Service Team'; // English and Turkish: the company's registered name
 
   return (
     <section id="home" ref={ref} className="relative overflow-hidden bg-[hsl(var(--night))] pt-[72px] text-white">
@@ -60,7 +60,7 @@ export default function Hero() {
           </p>
 
           <h1
-            className="rise text-[2.6rem] font-extrabold leading-[1.35] text-white [html[lang=en]_&]:leading-[1.08] sm:text-6xl lg:text-[4.25rem]"
+            className="rise text-[2.6rem] font-extrabold leading-[1.35] text-white [html[lang=en]_&]:leading-[1.08] [html[lang=tr]_&]:leading-[1.08] sm:text-6xl lg:text-[4.25rem]"
             style={{ animationDelay: '0.15s' }}
           >
             {title}
@@ -86,7 +86,7 @@ export default function Hero() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-sm ring-1 ring-white/15">
             <img
               src="/assets/erbil-skyline.webp"
-              alt={lang === 'ku' ? 'هەولێر' : lang === 'ar' ? 'أربيل' : 'Erbil skyline at sunset'}
+              alt={{ ku: 'هەولێر', en: 'Erbil skyline at sunset', ar: 'أربيل', tr: 'Gün batımında Erbil silueti' }[lang]}
               width={554}
               height={554}
               className="h-full w-full object-cover [filter:contrast(1.06)_saturate(1.12)]"

@@ -1,6 +1,6 @@
 import { useLang } from '@/lib/lang-context';
 
-const text = { ku: 'بازدان بۆ ناوەڕۆک', en: 'Skip to content', ar: 'تخطَّ إلى المحتوى' };
+const text = { ku: 'بازدان بۆ ناوەڕۆک', en: 'Skip to content', ar: 'تخطَّ إلى المحتوى', tr: 'İçeriğe geç' };
 
 /* First stop for keyboard users: jumps past the header straight to the page */
 export default function SkipLink() {

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useLocation } from 'react-router';
 import { CheckCircle2, Loader2, MapPin } from 'lucide-react';
-import { home } from 'virtual:content';
 import { useLang } from '@/lib/lang-context';
 import { contactSection as c, servicesSection } from '@/lib/i18n';
 import { getService, isServiceSlug, services } from '@/lib/services';
 import { CONTACT_FORM_ENDPOINT } from '@/config/forms';
 import { waLink, whatsappNumbers } from '@/lib/contact';
+import { address } from '@/lib/localized';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { stagger } from '@/lib/reveal';
 
@@ -108,7 +108,7 @@ export default function Contact() {
           ...(data.email.trim() ? { email: data.email.trim() } : {}),
           service: svc ? `${svc.name.en} / ${svc.name.ku}` : data.service,
           message: data.message.trim(),
-          language: lang === 'ku' ? 'Kurdish' : lang === 'ar' ? 'Arabic' : 'English',
+          language: { ku: 'Kurdish', en: 'English', ar: 'Arabic', tr: 'Turkish' }[lang],
           _gotcha: '',
         }),
       });
@@ -124,7 +124,7 @@ export default function Contact() {
     }
   };
 
-  const address = lang === 'ku' ? home.contact.addressKu : lang === 'ar' ? home.contact.addressAr : home.contact.addressEn;
+  const addressText = address[lang];
 
   const label = (field: Field, text: string, req = false) => (
     <label htmlFor={`f-${field}`} className="mb-1.5 block text-sm font-bold">
@@ -305,7 +305,7 @@ export default function Contact() {
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-primary/10 text-primary"><MapPin size={20} aria-hidden="true" /></span>
               <div>
                 <p className="text-sm font-bold">{c.address[lang]}</p>
-                <p className="mt-1 text-muted-foreground">{address}</p>
+                <p className="mt-1 text-muted-foreground">{addressText}</p>
               </div>
             </div>
 

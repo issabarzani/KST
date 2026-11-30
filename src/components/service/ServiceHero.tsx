@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useLang, homePath, sectionPath } from '@/lib/lang-context';
+import { useLang, homePath, sectionPath, HTML_LANG } from '@/lib/lang-context';
 import { servicePageText as T, services, type Service } from '@/lib/services';
 import { accentTokens } from '@/lib/color';
 import { heroes } from '@/components/drawings';
@@ -20,7 +20,7 @@ export default function ServiceHero({ svc }: { svc: Service }) {
   const tokens = accentTokens(svc.accent);
   const Icon = serviceIcons[svc.slug];
   const Art = heroes[svc.slug];
-  const Sep = lang === 'en' ? ChevronRight : ChevronLeft;
+  const Sep = HTML_LANG[lang][1] === 'ltr' ? ChevronRight : ChevronLeft;
 
   // Scroll progress through the hero (--p), used by the drawings to move with the scroll
   useScrollProgress(ref);
@@ -59,7 +59,7 @@ export default function ServiceHero({ svc }: { svc: Service }) {
                 {T.field[lang]} <span className="ltr-isolate">{n} / {services.length}</span>
               </span>
             </p>
-            <h1 className="rise mt-5 text-[2.1rem] font-extrabold leading-[1.35] text-white [html[lang=en]_&]:leading-[1.08] sm:text-5xl lg:text-[3.3rem]" style={{ animationDelay: '0.12s' }}>
+            <h1 className="rise mt-5 text-[2.1rem] font-extrabold leading-[1.35] text-white [html[lang=en]_&]:leading-[1.08] [html[lang=tr]_&]:leading-[1.08] sm:text-5xl lg:text-[3.3rem]" style={{ animationDelay: '0.12s' }}>
               {svc.name[lang]}
             </h1>
             <p className="rise mt-5 max-w-xl text-xl font-semibold leading-relaxed text-white/90 sm:text-2xl" style={{ animationDelay: '0.22s' }}>

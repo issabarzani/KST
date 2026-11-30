@@ -4,45 +4,52 @@
     "nameKu": "شامی سەنتەر - نەخۆشخانەی چاو",
     "nameEn": "Shami Center Eye Hospital",
     "nameAr": "مستشفى شامي سنتر للعيون",
+    "nameTr": "Shami Center Göz Hastanesi",
     "sectors": [
       "HVAC",
       "Refrigeration"
     ],
     "location": "هەولێر",
     "locationEn": "Erbil",
-    "locationAr": "أربيل"
+    "locationAr": "أربيل",
+    "locationTr": "Erbil"
   },
   {
     "id": "j_1LKIsvWD-NNJ10AzWtT",
     "nameKu": "ئێس کوین سەنتەر بیوتی",
     "nameEn": "S Queen Beauty Center",
     "nameAr": "مركز إس كوين للتجميل",
+    "nameTr": "S Queen Güzellik Merkezi",
     "sectors": [
       "HVAC",
       "Electrical"
     ],
     "location": "هەولێر",
     "locationEn": "Erbil",
-    "locationAr": "أربيل"
+    "locationAr": "أربيل",
+    "locationTr": "Erbil"
   },
   {
     "id": "yzPvWCGl1FlZR0ECkfX2q",
     "nameKu": "بلۆم سەنتەر بیوتی",
     "nameEn": "Bloom Beauty Center",
     "nameAr": "مركز بلوم للتجميل",
+    "nameTr": "Bloom Güzellik Merkezi",
     "sectors": [
       "Electrical",
       "Refrigeration"
     ],
     "location": "هەولێر",
     "locationEn": "Erbil",
-    "locationAr": "أربيل"
+    "locationAr": "أربيل",
+    "locationTr": "Erbil"
   },
   {
     "id": "KN2j7wQe9Dm96_RIHA3YF",
     "nameKu": "هۆتێلی گراند سویس",
     "nameEn": "Hotel Grand Swiss",
     "nameAr": "فندق غراند سويس",
+    "nameTr": "Hotel Grand Swiss",
     "sectors": [
       "HVAC",
       "Electrical",
@@ -51,13 +58,15 @@
     ],
     "location": "پیرمام",
     "locationEn": "Pirmam",
-    "locationAr": "بيرمام"
+    "locationAr": "بيرمام",
+    "locationTr": "Pirmam"
   },
   {
     "id": "DqRr6RXd-54-UtMQvi-GR",
     "nameKu": "نەخۆشخانەی سەلامەتی",
     "nameEn": "Salamati Hospital",
     "nameAr": "مستشفى سلامتي",
+    "nameTr": "Salamati Hastanesi",
     "sectors": [
       "HVAC",
       "Refrigeration",
@@ -67,25 +76,29 @@
     ],
     "location": "هەولێر",
     "locationEn": "Erbil",
-    "locationAr": "أربيل"
+    "locationAr": "أربيل",
+    "locationTr": "Erbil"
   },
   {
     "id": "5khV1r8PzVRk7sNGCxizc",
     "nameKu": "کۆرەک تێلیکۆم",
     "nameEn": "Korek Telecom",
     "nameAr": "كورك تيليكوم",
+    "nameTr": "Korek Telecom",
     "sectors": [
       "Refrigeration"
     ],
     "location": "هەولێر",
     "locationEn": "Erbil",
-    "locationAr": "أربيل"
+    "locationAr": "أربيل",
+    "locationTr": "Erbil"
   },
   {
     "id": "4XGSGZH0oAYp59XhtqRLn",
     "nameKu": "مێلت بەرگەر و کۆفی",
     "nameEn": "Melt Burger and Coffee",
     "nameAr": "ملت برغر وكوفي",
+    "nameTr": "Melt Burger and Coffee",
     "sectors": [
       "Electrical",
       "Refrigeration",
@@ -94,39 +107,45 @@
     ],
     "location": "پیرمام",
     "locationEn": "Pirmam",
-    "locationAr": "بيرمام"
+    "locationAr": "بيرمام",
+    "locationTr": "Pirmam"
   },
   {
     "id": "hOoQPVFAOVCUsSnikevEu",
     "nameKu": "خان بیوتی سەنتەر",
     "nameEn": "Khan Beauty Center",
     "nameAr": "مركز خان للتجميل",
+    "nameTr": "Khan Güzellik Merkezi",
     "sectors": [
       "Electrical",
       "HVAC"
     ],
     "location": "هەولێر",
     "locationEn": "Erbil",
-    "locationAr": "أربيل"
+    "locationAr": "أربيل",
+    "locationTr": "Erbil"
   },
   {
     "id": "p08-4FkYY_oKjvOSf9ey_",
     "nameKu": "پرۆتۆکۆڵی حکومەت",
     "nameEn": "Government Protocol",
     "nameAr": "البروتوكول الحكومي",
+    "nameTr": "Hükümet Protokolü",
     "sectors": [
       "Refrigeration",
       "Electrical"
     ],
     "location": "هەولێر",
     "locationEn": "Erbil",
-    "locationAr": "أربيل"
+    "locationAr": "أربيل",
+    "locationTr": "Erbil"
   },
   {
     "id": "dlzhLcM9bp9Xg87l4i96_",
     "nameKu": "ڕۆ ناز بیوتی سەنتەر",
     "nameEn": "Ro Naz Beauty Center",
     "nameAr": "مركز رو ناز للتجميل",
+    "nameTr": "Ro Naz Güzellik Merkezi",
     "sectors": [
       "Construction",
       "Cleanroom",
@@ -136,54 +155,63 @@
     ],
     "location": "هەولێر",
     "locationEn": "Erbil",
-    "locationAr": "أربيل"
+    "locationAr": "أربيل",
+    "locationTr": "Erbil"
   },
   {
     "id": "sH4Vn0AhTI3wnlCppbb-m",
     "nameKu": "سەبا هۆلدینگ",
     "nameEn": "Saba Holding",
     "nameAr": "سبا هولدينغ",
+    "nameTr": "Saba Holding",
     "sectors": [
       "Turnkey"
     ],
     "location": "هەولێر",
     "locationEn": "Erbil",
-    "locationAr": "أربيل"
+    "locationAr": "أربيل",
+    "locationTr": "Erbil"
   },
   {
     "id": "RBcQKCb4bGreuXhG9VVa1",
     "nameKu": "کلینیکی باران بیوتی",
     "nameEn": "Baran Beauty Clinic",
     "nameAr": "عيادة باران للتجميل",
+    "nameTr": "Baran Güzellik Kliniği",
     "sectors": [
       "Medical"
     ],
     "location": "هەولێر",
     "locationEn": "Erbil",
-    "locationAr": "أربيل"
+    "locationAr": "أربيل",
+    "locationTr": "Erbil"
   },
   {
     "id": "nGkrzMGP4cnIdZZteI5Ae",
     "nameKu": "سێکتەری حکومی هەرێمی کوردستان",
     "nameEn": "Government Sector KRG",
     "nameAr": "القطاع الحكومي لإقليم كردستان",
+    "nameTr": "KBY Kamu Sektörü",
     "sectors": [
       "Construction"
     ],
     "location": "هەولێر",
     "locationEn": "Erbil",
-    "locationAr": "أربيل"
+    "locationAr": "أربيل",
+    "locationTr": "Erbil"
   },
   {
     "id": "AssTQXSyHcxfuJ9LS54Ff",
     "nameKu": "کمیتەی پارتی دیموکراتی کوردستان",
     "nameEn": "KDP Committee",
     "nameAr": "لجنة الحزب الديمقراطي الكردستاني",
+    "nameTr": "KDP Komitesi",
     "sectors": [
       "Electrical"
     ],
     "location": "هەولێر",
     "locationEn": "Erbil",
-    "locationAr": "أربيل"
+    "locationAr": "أربيل",
+    "locationTr": "Erbil"
   }
 ]

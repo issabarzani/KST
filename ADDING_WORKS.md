@@ -2,7 +2,7 @@
 
 ## Easiest way: the Projects Manager
 Open `projects-manager.html` in any browser (double-click, no install).
-1. Add a client: type the name in Kurdish, English and Arabic, tick every work you did for them, choose the location, press **Add client**.
+1. Add a client: type the name in Kurdish, English, Arabic and Turkish (Turkish can stay empty: the English name is used), tick every work you did for them, choose the location, press **Add client**.
 2. Remove a client: press **Remove** on its row. **Edit** changes its names, works or location.
 3. Press **Download portfolio.json** and replace `src/content/data/portfolio.json` with that file.
 4. Run `npm run build` and publish.
@@ -25,10 +25,12 @@ The client is listed once, shows one tag for each work, and appears under every 
   "nameKu": "کۆرەک تێلیکۆم",
   "nameEn": "Korek Telecom",
   "nameAr": "كورك تيليكوم",
+  "nameTr": "Korek Telecom",
   "sectors": ["IT", "HVAC", "Electrical", "Construction"],
   "location": "هەولێر",
   "locationEn": "Erbil",
-  "locationAr": "أربيل"
+  "locationAr": "أربيل",
+  "locationTr": "Erbil"
 }
 ```
 
@@ -36,27 +38,27 @@ The client is listed once, shows one tag for each work, and appears under every 
 1. Open `portfolio.json`.
 2. To add works to an existing client, add names to its `sectors` list, separated by commas.
    Example: `"sectors": ["Construction"]` becomes `"sectors": ["Construction", "HVAC", "IT"]`.
-3. To add a new client, copy a whole `{ ... }` block, give it a new unique `id`, and fill in the three names, the sectors and the location. Put a comma between blocks.
+3. To add a new client, copy a whole `{ ... }` block, give it a new unique `id`, and fill in the names (Kurdish, English, Arabic and Turkish; `nameTr` and `locationTr` may be left out and then the English is shown), the sectors and the location. Put a comma between blocks.
 4. Save, then run `npm run build` (or `npm run dev` to preview).
 
 ## Allowed work names (write them exactly like this, capital letters included)
-| Name in `sectors` | Shown as (Kurdish / English / Arabic) |
+| Name in `sectors` | Shown as (Kurdish / English / Arabic / Turkish) |
 |---|---|
-| `Construction` | بیناسازی / Construction / البناء |
-| `HVAC` | ساردکەرەوە / HVAC / تكييف |
-| `Ventilation` | ئایر فرێش / Ventilation / تهوية |
-| `Electrical` | کارەبا / Electrical / كهرباء |
-| `Cleanroom` | هۆڵی نەشتەرگەری / Operating rooms / غرف العمليات |
-| `Medical` | پزیشکی / Medical / طبي |
-| `Maintenance` | چاککردنەوە / Medical maintenance / صيانة طبية |
-| `IT` | ئایتی / IT / تقنية المعلومات |
-| `Supervision` | سەرپەرشتی / Supervision / إشراف |
-| `Turnkey` | تەواوکاری / Turnkey / تسليم مفتاح |
+| `Construction` | بیناسازی / Construction / البناء / İnşaat |
+| `HVAC` | ساردکەرەوە / HVAC / تكييف / HVAC |
+| `Ventilation` | ئایر فرێش / Ventilation / تهوية / Havalandırma |
+| `Electrical` | کارەبا / Electrical / كهرباء / Elektrik |
+| `Cleanroom` | هۆڵی نەشتەرگەری / Operating rooms / غرف العمليات / Ameliyathaneler |
+| `Medical` | پزیشکی / Medical / طبي / Tıbbi |
+| `Maintenance` | چاککردنەوە / Medical maintenance / صيانة طبية / Tıbbi bakım |
+| `IT` | ئایتی / IT / تقنية المعلومات / BT |
+| `Supervision` | سەرپەرشتی / Supervision / إشراف / Denetim |
+| `Turnkey` | تەواوکاری / Turnkey / تسليم مفتاح / Anahtar teslim |
 
 ## Adding a brand-new type of work
 1. Add its name to `sectors` of the client(s), for example `"Fire safety"`.
-2. In `src/lib/i18n.ts`, find `sectorLabels` and add one line with the Kurdish, English and Arabic text:
-   `'Fire safety': { ku: '…', en: 'Fire safety', ar: '…' },`
+2. In `src/lib/i18n.ts`, find `sectorLabels` and add one line with the Kurdish, English, Arabic and Turkish text:
+   `'Fire safety': { ku: '…', en: 'Fire safety', ar: '…', tr: '…' },`
    Without this line the tag still appears, but only in English.
 3. The filter button for it appears automatically.
 

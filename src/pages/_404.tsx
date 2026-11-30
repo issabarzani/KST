@@ -3,14 +3,15 @@ import { Link } from '../router';
 import { useLang, homePath, sectionPath } from '@/lib/lang-context';
 
 const t = {
-  title: { ku: 'ئەم پەڕەیە نەدۆزرایەوە', en: 'This page does not exist', ar: 'هذه الصفحة غير موجودة' },
+  title: { ku: 'ئەم پەڕەیە نەدۆزرایەوە', en: 'This page does not exist', ar: 'هذه الصفحة غير موجودة', tr: 'Bu sayfa mevcut değil' },
   text: {
     ku: 'لەوانەیە بەستەرەکە کۆن بێت یان بە هەڵە نووسرابێت. لە پەڕەی سەرەتاوە هەموو خزمەتگوزاری و زانیاری پەیوەندیمان دەدۆزیتەوە.',
     en: 'The link may be old or mistyped. Every service and our contact details are on the home page.',
     ar: 'ربما يكون الرابط قديماً أو مكتوباً بشكل خاطئ. ستجد جميع خدماتنا ومعلومات التواصل في الصفحة الرئيسية.',
+    tr: 'Bağlantı eski veya hatalı yazılmış olabilir. Tüm hizmetlerimiz ve iletişim bilgilerimiz ana sayfada.',
   },
-  home: { ku: 'بڕۆ بۆ پەڕەی سەرەتا', en: 'Go to the home page', ar: 'الذهاب إلى الصفحة الرئيسية' },
-  contact: { ku: 'پەیوەندیمان پێوە بکە', en: 'Contact us', ar: 'اتصل بنا' },
+  home: { ku: 'بڕۆ بۆ پەڕەی سەرەتا', en: 'Go to the home page', ar: 'الذهاب إلى الصفحة الرئيسية', tr: 'Ana sayfaya git' },
+  contact: { ku: 'پەیوەندیمان پێوە بکە', en: 'Contact us', ar: 'اتصل بنا', tr: 'Bize ulaşın' },
 };
 
 export default function NotFoundPage() {

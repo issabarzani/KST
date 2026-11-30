@@ -113,6 +113,7 @@ try {
     { prefix: '', html: 'lang="ckb" dir="rtl"', hreflang: 'ckb' },
     { prefix: '/en', html: 'lang="en" dir="ltr"', hreflang: 'en' },
     { prefix: '/ar', html: 'lang="ar" dir="rtl"', hreflang: 'ar' },
+    { prefix: '/tr', html: 'lang="tr" dir="ltr"', hreflang: 'tr' },
   ];
   // Load the main text and heading fonts straight away, so the text does not jump when they arrive
   const fontFiles = readdirSync(join(out, 'assets'));
@@ -124,10 +125,13 @@ try {
       .join('');
   const arabicFonts = preloads([font(/^noto-kufi-arabic-arabic-800-normal-.*\.woff2$/), font(/^noto-sans-arabic-arabic-400-normal-.*\.woff2$/)]);
   const latinFonts = preloads([font(/^manrope-latin-800-normal-.*\.woff2$/), font(/^manrope-latin-400-normal-.*\.woff2$/)]);
+  // Turkish letters (ğ ş ı İ) live in the latin-ext files
+  const turkishFonts =
+    latinFonts + preloads([font(/^manrope-latin-ext-800-normal-.*\.woff2$/), font(/^manrope-latin-ext-400-normal-.*\.woff2$/)]);
   const save = (file, html, lang) => {
     const target = join(out, file);
     mkdirSync(dirname(target), { recursive: true });
-    const fonts = lang.hreflang === 'en' ? latinFonts : arabicFonts;
+    const fonts = lang.hreflang === 'en' ? latinFonts : lang.hreflang === 'tr' ? turkishFonts : arabicFonts;
     writeFileSync(
       target,
       clean(html)
@@ -158,7 +162,7 @@ try {
     if (missing.status !== 404) fail(`404 page render returned ${missing.status}`);
     save(`${lang.prefix ? lang.prefix.slice(1) + '/' : ''}404.html`, missing.body.replace(/<link rel="canonical"[^>]*>/, ''), lang);
   }
-  console.log(`  ${count} pages and 3 not-found pages saved`);
+  console.log(`  ${count} pages and ${LANGS.length} not-found pages saved`);
 } finally {
   server.kill();
 }
@@ -169,16 +173,16 @@ for (const f of ['airo-video-slots.js', 'airo-logo-orientation.js', 'analytics.j
 }
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
-// Sitemap: every page in every language, each listing its Kurdish, English and Arabic versions
+// Sitemap: every page in every language, each listing its Kurdish, English, Arabic and Turkish versions
 const today = new Date().toISOString().slice(0, 10);
 const addr = (prefix, path) => `${SITE_URL}${prefix}${path === '/' ? (prefix ? '' : '/') : path}`;
 const paths = ['/', ...slugs.map((s) => `/services/${s}`)];
 const alternates = (path) =>
-  [['ckb', ''], ['en', '/en'], ['ar', '/ar'], ['x-default', '']]
+  [['ckb', ''], ['en', '/en'], ['ar', '/ar'], ['tr', '/tr'], ['x-default', '']]
     .map(([hl, p]) => `    <xhtml:link rel="alternate" hreflang="${hl}" href="${addr(p, path)}"/>`)
     .join('\n');
 const urls = paths.flatMap((path) =>
-  ['', '/en', '/ar'].map(
+  ['', '/en', '/ar', '/tr'].map(
     (prefix) =>
       `  <url>\n    <loc>${addr(prefix, path)}</loc>\n${alternates(path)}\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${path === '/' ? '1.0' : '0.8'}</priority>\n  </url>`
   )
@@ -191,7 +195,7 @@ writeFileSync(
 // Short addresses that people may type: /services goes to the services section of the home page
 writeFileSync(
   join(out, '_redirects'),
-  ['/services /#services 301', '/services/ /#services 301', '/en/services /en#services 301', '/en/services/ /en#services 301', '/ar/services /ar#services 301', '/ar/services/ /ar#services 301', '/en/ /en 301', '/ar/ /ar 301', ''].join('\n')
+  ['/services /#services 301', '/services/ /#services 301', '/en/services /en#services 301', '/en/services/ /en#services 301', '/ar/services /ar#services 301', '/ar/services/ /ar#services 301', '/tr/services /tr#services 301', '/tr/services/ /tr#services 301', '/en/ /en 301', '/ar/ /ar 301', '/tr/ /tr 301', ''].join('\n')
 );
 
 const html = readFileSync(join(out, 'index.html'), 'utf8');

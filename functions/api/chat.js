@@ -35,22 +35,35 @@ function tidy(text) {
   Which language the visitor's last message is in. Arabic and Kurdish share a script, and models
   sometimes answer an Arabic question in Kurdish, so the prompt is told explicitly.
 */
-function replyLanguage(text) {
-  const latin = (text.match(/[A-Za-z]/g) || []).length;
+const TURKISH_WORDS = new Set(
+  'merhaba selam ve bir bu şu için icin nasıl nasil ne mi mı mu mü musunuz misiniz mısınız var yok fiyat fiyatı fiyati istiyorum yapıyor yapiyor yapıyorsunuz yapiyorsunuz lütfen lutfen teşekkür tesekkur kaç kac evet hayır hayir nedir hakkında hakkinda ile da de çok cok ama gibi daha sizin bizim benim kurulum klima güneş gunes ameliyathane temizlik'.split(' ')
+);
+const ENGLISH_WORDS = new Set('the and is are you your do does can could what how for my i we our want need please price have with to of in a an'.split(' '));
+
+function replyLanguage(text, pageLang) {
+  const latin = (text.match(/[A-Za-zÇĞİıÖŞÜçğöşüÊÎÛêîû]/g) || []).length;
   const arabicScript = (text.match(/[\u0600-\u06FF]/g) || []).length;
-  if (latin > arabicScript) return 'English';
+  if (latin > arabicScript) {
+    if (/[ğĞıİöÖüÜ]/.test(text)) return 'Turkish';
+    if (/[êÊîÎûÛ]/.test(text)) return 'Kurdish Badini (Kurmanji), in the Latin letters the visitor uses';
+    const words = text.toLowerCase().replace(/\u0307/g, '').split(/[^a-zçğıöşü]+/).filter(Boolean);
+    const tr = words.filter((w) => TURKISH_WORDS.has(w)).length;
+    const en = words.filter((w) => ENGLISH_WORDS.has(w)).length;
+    if (tr > en || (tr === en && pageLang === 'tr')) return 'Turkish';
+    return 'English';
+  }
   if (/[ێۆڕڵەڤ]/.test(text)) return 'Kurdish (the same dialect the visitor uses: Sorani or Badini)';
   if (arabicScript) return 'Arabic';
   return null;
 }
 
-function systemFor(messages) {
-  const lang = replyLanguage(messages[messages.length - 1].content);
+function systemFor(messages, pageLang) {
+  const lang = replyLanguage(messages[messages.length - 1].content, pageLang);
   return lang ? `${SYSTEM_PROMPT}\n\nTHE VISITOR'S LAST MESSAGE IS IN ${lang.toUpperCase()}. Write your whole reply in ${lang}.` : SYSTEM_PROMPT;
 }
 
-async function askWorkersAI(ai, messages) {
-  const system = systemFor(messages);
+async function askWorkersAI(ai, messages, pageLang) {
+  const system = systemFor(messages, pageLang);
   for (const model of WORKERS_AI_MODELS) {
     try {
       const out = await ai.run(model.id, {
@@ -70,11 +83,11 @@ async function askWorkersAI(ai, messages) {
   return null;
 }
 
-async function askClaude(key, messages) {
+async function askClaude(key, messages, pageLang) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: CHAT_MODEL, max_tokens: MAX_TOKENS, system: systemFor(messages), messages }),
+    body: JSON.stringify({ model: CHAT_MODEL, max_tokens: MAX_TOKENS, system: systemFor(messages, pageLang), messages }),
   });
   if (!r.ok) {
     console.error('chat.upstream_failed', r.status);
@@ -92,8 +105,11 @@ export async function onRequestPost({ request, env }) {
   if (origin && new URL(origin).host !== new URL(request.url).host) return json(403, { error: 'forbidden' });
 
   let raw;
+  let pageLang;
   try {
-    raw = (await request.json())?.messages;
+    const body = await request.json();
+    raw = body?.messages;
+    pageLang = typeof body?.lang === 'string' ? body.lang : undefined;
   } catch {
     return json(400, { error: 'invalid json' });
   }
@@ -107,8 +123,8 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    let reply = env.AI ? await askWorkersAI(env.AI, messages) : null;
-    if (!reply && env.ANTHROPIC_API_KEY) reply = await askClaude(env.ANTHROPIC_API_KEY, messages);
+    let reply = env.AI ? await askWorkersAI(env.AI, messages, pageLang) : null;
+    if (!reply && env.ANTHROPIC_API_KEY) reply = await askClaude(env.ANTHROPIC_API_KEY, messages, pageLang);
     return reply ? json(200, { reply }) : json(502, { error: 'no answer' });
   } catch (e) {
     console.error('chat.failed', e && e.message);

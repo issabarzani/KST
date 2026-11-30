@@ -1,13 +1,13 @@
 import { Link } from 'react-router';
 import { ArrowRight, MapPin } from 'lucide-react';
-import { home } from 'virtual:content';
 import { useLang, sectionPath, servicePath } from '@/lib/lang-context';
 import { footer, nav, contactSection } from '@/lib/i18n';
+import { address } from '@/lib/localized';
 import { services } from '@/lib/services';
 
 export default function Footer() {
   const { lang } = useLang();
-  const address = lang === 'ku' ? home.contact.addressKu : lang === 'ar' ? home.contact.addressAr : home.contact.addressEn;
+  const addressText = address[lang];
 
   return (
     <footer className="bg-[hsl(var(--night))] text-white/80">
@@ -52,7 +52,7 @@ export default function Footer() {
           <ul className="space-y-5 text-sm">
             <li className="flex gap-3">
               <MapPin size={17} className="mt-1 shrink-0 text-[hsl(var(--gold))]" aria-hidden="true" />
-              <span>{address}</span>
+              <span>{addressText}</span>
             </li>
             <li>
               <p className="font-bold text-white">{footer.talk[lang]}</p>

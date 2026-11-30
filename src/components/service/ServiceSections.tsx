@@ -4,6 +4,7 @@ import { ArrowRight, Check, ChevronDown, MapPin, ShieldCheck, Minus } from 'luci
 import { portfolio } from 'virtual:content';
 import { useLang, sectionPath, servicePath } from '@/lib/lang-context';
 import { sectorLabels } from '@/lib/i18n';
+import { clientName, clientLocation } from '@/lib/localized';
 import { getService, itemCount, layerOrder, servicePageText as T, services, type Service, type Step } from '@/lib/services';
 import { accentTokens } from '@/lib/color';
 import { proposalsSection as P, hvac } from '@/lib/proposals';
@@ -35,7 +36,7 @@ export function Intro({ svc }: { svc: Service }) {
       <div className="wrap grid items-start gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
         <div>
           <h2 id="intro-title" className="reveal svc-ink text-sm font-extrabold uppercase tracking-[0.12em]">
-            {lang === 'ku' ? 'پێشەکی' : lang === 'ar' ? 'مقدمة' : 'Overview'}
+            {{ ku: 'پێشەکی', en: 'Overview', ar: 'مقدمة', tr: 'Genel Bakış' }[lang]}
           </h2>
           <p className="reveal mt-5 max-w-3xl text-xl font-semibold leading-loose text-foreground sm:text-2xl sm:leading-loose" style={stagger(1)}>{svc.intro[lang]}</p>
           <p className="reveal mt-5 max-w-3xl text-base leading-loose text-muted-foreground" style={stagger(2)}>{svc.summary[lang]}</p>
@@ -428,10 +429,10 @@ export function FieldClients({ svc }: { svc: Service }) {
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((p, i) => (
             <li key={p.id} className="reveal rounded-md border border-border bg-card p-5" style={stagger(i % 6)}>
-              <p className="text-lg font-extrabold leading-snug">{lang === 'ku' ? p.nameKu : lang === 'ar' ? p.nameAr : p.nameEn}</p>
+              <p className="text-lg font-extrabold leading-snug">{clientName(p, lang)}</p>
               <p className="mt-1.5 flex items-center gap-1.5 text-sm text-muted-foreground">
                 <MapPin size={14} aria-hidden="true" />
-                {lang === 'ku' ? p.location : lang === 'ar' ? p.locationAr : p.locationEn}
+                {clientLocation(p, lang)}
               </p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {p.sectors.map((s) => {

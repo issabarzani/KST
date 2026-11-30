@@ -11,7 +11,7 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
   [label](/services/hvac), a bare /services/hvac, or a full https://kurdistanserviceteam.com/... address.
   Only pages of this website become links; anything else stays plain text.
 */
-const LINK = /\[([^\]\n]{1,120})\]\(([^)\s]{1,200})\)|((?:https?:\/\/(?:www\.)?kurdistanserviceteam\.com)?(?:\/(?:en|ar))?\/services\/[a-z-]+)/g;
+const LINK = /\[([^\]\n]{1,120})\]\(([^)\s]{1,200})\)|((?:https?:\/\/(?:www\.)?kurdistanserviceteam\.com)?(?:\/(?:en|ar|tr))?\/services\/[a-z-]+)/g;
 
 function internalPath(href: string, lang: Lang): string | null {
   const path = href.replace(/^https?:\/\/(?:www\.)?kurdistanserviceteam\.com/i, '').replace(/[.,;:!?،؛]+$/, '');
@@ -54,14 +54,15 @@ interface Msg {
 
 
 /** Try the AI endpoint; any failure (no key, offline, server error) returns null so we use built-in answers. */
-async function askAI(history: Msg[]): Promise<string | null> {
+async function askAI(history: Msg[], lang: Lang): Promise<string | null> {
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 45000); // Kurdish answers can take longer to write
     const r = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ messages: history }),
+      // the page language helps the server tell Turkish from English when a message has no Turkish letters
+      body: JSON.stringify({ messages: history, lang }),
       signal: ctrl.signal,
     });
     clearTimeout(timer);
@@ -103,7 +104,7 @@ export default function ChatAgent() {
     setMsgs(next);
     setText('');
     setBusy(true);
-    const ai = await askAI(next);
+    const ai = await askAI(next, lang);
     const reply = ai ?? localAnswer(question, lang).text;
     // small pause so built-in answers do not feel abrupt
     if (!ai) await new Promise((r) => setTimeout(r, 350));

@@ -12,6 +12,7 @@ const langs: { id: Lang; short: string; full: string }[] = [
   { id: 'ku', short: 'کو', full: 'کوردی' },
   { id: 'en', short: 'EN', full: 'English' },
   { id: 'ar', short: 'ع', full: 'العربية' },
+  { id: 'tr', short: 'TR', full: 'Türkçe' },
 ];
 
 export default function Header() {
@@ -120,7 +121,7 @@ export default function Header() {
           <img src="/assets/kst-logo-sm.png" alt="Kurdistan Service Team" width={145} height={120} className="h-11 w-auto" />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Main">
           {nav.map((item) =>
             item.id === 'services' ? (
               <div key={item.id} ref={menuRef} className="relative">
@@ -129,14 +130,14 @@ export default function Header() {
                   aria-expanded={menu}
                   aria-controls="services-menu"
                   aria-current={active === item.id ? 'true' : undefined}
-                  className={`relative flex items-center gap-1 px-3.5 py-2 text-[0.92rem] font-semibold transition-colors ${
+                  className={`relative flex items-center gap-1 whitespace-nowrap px-2 py-2 text-[0.92rem] font-semibold transition-colors xl:px-3.5 ${
                     active === item.id ? 'text-primary' : 'text-foreground/70 hover:text-foreground'
                   }`}
                 >
                   {item.label[lang]}
                   <ChevronDown size={15} className={`transition-transform ${menu ? 'rotate-180' : ''}`} aria-hidden="true" />
                   <span
-                    className={`absolute inset-x-3.5 -bottom-0.5 h-0.5 origin-center rounded-full bg-[hsl(var(--accent))] transition-transform ${
+                    className={`absolute inset-x-2 -bottom-0.5 xl:inset-x-3.5 h-0.5 origin-center rounded-full bg-[hsl(var(--accent))] transition-transform ${
                       active === item.id ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
@@ -162,13 +163,13 @@ export default function Header() {
                 key={item.id}
                 onClick={() => go(item.id)}
                 aria-current={active === item.id ? 'true' : undefined}
-                className={`relative px-3.5 py-2 text-[0.92rem] font-semibold transition-colors ${
+                className={`relative whitespace-nowrap px-2 py-2 text-[0.92rem] font-semibold transition-colors xl:px-3.5 ${
                   active === item.id ? 'text-primary' : 'text-foreground/70 hover:text-foreground'
                 }`}
               >
                 {item.label[lang]}
                 <span
-                  className={`absolute inset-x-3.5 -bottom-0.5 h-0.5 origin-center rounded-full bg-[hsl(var(--accent))] transition-transform ${
+                  className={`absolute inset-x-2 -bottom-0.5 xl:inset-x-3.5 h-0.5 origin-center rounded-full bg-[hsl(var(--accent))] transition-transform ${
                     active === item.id ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -177,7 +178,7 @@ export default function Header() {
           )}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex xl:gap-3">
           <div role="group" aria-label="Language" className="flex rounded-md border border-border bg-card p-0.5">
             {langs.map((l) => (
               <button
@@ -186,7 +187,7 @@ export default function Header() {
                 aria-pressed={lang === l.id}
                 lang={l.id === 'ku' ? 'ckb' : l.id}
                 title={l.full}
-                className={`min-w-[2.5rem] rounded px-2.5 py-1.5 text-xs font-bold transition-colors ${
+                className={`min-w-[2rem] rounded px-1.5 py-1.5 text-xs font-bold transition-colors xl:min-w-[2.5rem] xl:px-2.5 ${
                   lang === l.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -201,7 +202,7 @@ export default function Header() {
           >
             {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
           </button>
-          <button onClick={() => go('contact')} className="btn btn-blue !min-h-[42px] !px-5 !text-sm">
+          <button onClick={() => go('contact')} className="btn btn-blue whitespace-nowrap !min-h-[42px] !px-4 !text-sm xl:!px-5">
             {ui.quote[lang]}
           </button>
         </div>

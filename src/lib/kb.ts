@@ -1,7 +1,8 @@
-import { home, portfolio } from 'virtual:content';
+import { portfolio } from 'virtual:content';
 import type { Lang } from '@/lib/lang-context';
 import { about, sectorLabels, type L10n } from '@/lib/i18n';
 import { whatsappNumbers } from '@/lib/contact';
+import { address, clientName, clientLocation } from '@/lib/localized';
 import { hvac, healthcare } from '@/lib/proposals';
 import { processSteps } from '@/lib/process';
 import { services, type Service } from '@/lib/services';
@@ -16,7 +17,7 @@ import { services, type Service } from '@/lib/services';
   Links are written as [label](/services/slug); the chat widget turns them into links in the visitor's language.
 */
 
-const l = (ku: string, en: string, ar: string): L10n => ({ ku, en, ar });
+const l = (ku: string, en: string, ar: string, tr: string): L10n => ({ ku, en, ar, tr });
 const lines = (arr: L10n[], lang: Lang) => arr.map((x) => `• ${x[lang]}`).join('\n');
 
 export interface KbEntry {
@@ -27,8 +28,8 @@ export interface KbEntry {
   text: L10n;
 }
 
-const addr: L10n = { ku: home.contact.addressKu, en: home.contact.addressEn, ar: home.contact.addressAr };
-const perLang = (fn: (lang: Lang) => string): L10n => ({ ku: fn('ku'), en: fn('en'), ar: fn('ar') });
+const addr: L10n = address;
+const perLang = (fn: (lang: Lang) => string): L10n => ({ ku: fn('ku'), en: fn('en'), ar: fn('ar'), tr: fn('tr') });
 
 export const link = (s: Service, lang: Lang) => `[${s.name[lang]}](/services/${s.slug})`;
 
@@ -36,16 +37,18 @@ export const link = (s: Service, lang: Lang) => `[${s.name[lang]}](/services/${s
 export const askBack = l(
   'شوێنەکەت چ جۆرێکە، لە کام شارە و نزیکەی چەند گەورەیە؟',
   'What kind of place is it, which city is it in, and roughly how big is it?',
-  'ما نوع المكان، وفي أي مدينة، وما حجمه تقريباً؟'
+  'ما نوع المكان، وفي أي مدينة، وما حجمه تقريباً؟',
+  'Nasıl bir yer, hangi şehirde ve yaklaşık ne büyüklükte?'
 );
 
-const yesIntro = l('بەڵێ، ئەمە لە کارەکانی ئێمەیە.', 'Yes, this is part of our work.', 'نعم، هذا من صميم عملنا.');
+const yesIntro = l('بەڵێ، ئەمە لە کارەکانی ئێمەیە.', 'Yes, this is part of our work.', 'نعم، هذا من صميم عملنا.', 'Evet, bu bizim işimizin bir parçası.');
 const oneTeam = l(
   'بەڵێ، هەموو ئەم کارانە دەکەین و هەموویان لەژێر یەک تیمدان:',
   'Yes, we do all of this, and it is all handled by one team:',
-  'نعم، ننفذ كل ذلك، وكله تحت إدارة فريق واحد:'
+  'نعم، ننفذ كل ذلك، وكله تحت إدارة فريق واحد:',
+  'Evet, bunların hepsini yapıyoruz ve hepsi tek bir ekip tarafından yürütülüyor:'
 );
-const readMore = l('زیاتر:', 'More:', 'المزيد:');
+const readMore = l('زیاتر:', 'More:', 'المزيد:', 'Daha fazlası:');
 
 const serviceEntries: KbEntry[] = services.map((s) => ({
   id: `service-${s.slug}`,
@@ -57,114 +60,118 @@ const serviceEntries: KbEntry[] = services.map((s) => ({
 export const kb: KbEntry[] = [
   {
     id: 'about',
-    keys: ['about', 'who', 'company', 'kst', 'دەربارە', 'کێین', 'کۆمپانیا', 'تیم', 'من نحن', 'شركة', 'من انتم', 'نبذة'],
-    title: l('دەربارەی KST', 'About KST', 'عن KST'),
+    keys: ['about', 'who', 'company', 'kst', 'hakkında', 'kimsiniz', 'şirket', 'دەربارە', 'کێین', 'کۆمپانیا', 'تیم', 'من نحن', 'شركة', 'من انتم', 'نبذة'],
+    title: l('دەربارەی KST', 'About KST', 'عن KST', 'KST hakkında'),
     text: perLang((g) => `${about.body[g]}\n\n${about.pricing[g]}`),
   },
   {
     id: 'services',
-    keys: ['service', 'services', 'offer', 'what do you do', 'خزمەتگوزاری', 'خزمەت', 'چی دەکەن', 'خدمات', 'خدمة', 'تقدمون'],
-    title: l('بوارەکانی کارمان', 'Our eight fields', 'مجالات عملنا الثمانية'),
+    keys: ['service', 'services', 'offer', 'what do you do', 'hizmet', 'ne yapıyorsunuz', 'خزمەتگوزاری', 'خزمەت', 'چی دەکەن', 'خدمات', 'خدمة', 'تقدمون'],
+    title: l('بوارەکانی کارمان', 'Our eight fields', 'مجالات عملنا الثمانية', 'Sekiz alanımız'),
     text: perLang((g) => `${services.map((s) => `• ${link(s, g)}`).join('\n')}\n${askBack[g]}`),
   },
   ...serviceEntries,
   {
     id: 'process',
-    keys: ['process', 'steps', 'how do you work', 'workflow', 'quality', 'ڕێکار', 'هەنگاو', 'چۆن کار', 'کوالیتی', 'خطوات', 'جودة', 'كيف تعملون'],
-    title: l('چۆن کار دەکەین', 'How we work', 'كيف نعمل'),
+    keys: ['process', 'steps', 'how do you work', 'workflow', 'quality', 'süreç', 'adımlar', 'nasıl çalışıyorsunuz', 'kalite', 'ڕێکار', 'هەنگاو', 'چۆن کار', 'کوالیتی', 'خطوات', 'جودة', 'كيف تعملون'],
+    title: l('چۆن کار دەکەین', 'How we work', 'كيف نعمل', 'Nasıl çalışıyoruz'),
     text: perLang((g) => `${processSteps.map((x, i) => `${i + 1}. ${x.title[g]}`).join('\n')}\n\n${lines(hvac.quality, g)}`),
   },
   {
     id: 'warranty',
-    keys: ['warranty', 'guarantee', 'extended', 'گەرەنتی', 'ضمان', 'كفالة'],
-    title: l('گەرەنتی درێژکراو', 'Extended guarantee', 'الضمان الممتد'),
+    keys: ['warranty', 'guarantee', 'extended', 'garanti', 'گەرەنتی', 'ضمان', 'كفالة'],
+    title: l('گەرەنتی درێژکراو', 'Extended guarantee', 'الضمان الممتد', 'Uzatılmış garanti'),
     text: perLang((g) => {
       const rows = healthcare.warrantyRows.map((y) => `${y} → ${y + healthcare.warrantyExtra}`).join(', ');
-      return `${healthcare.divisions.find((d) => d.title.en.startsWith('Extended'))?.text[g] ?? ''}\n(${g === 'en' ? 'factory years → total years' : g === 'ar' ? 'سنوات المصنع ← الإجمالي' : 'ساڵی کارگە ← کۆی گشتی'}: ${rows})`;
+      return `${healthcare.divisions.find((d) => d.title.en.startsWith('Extended'))?.text[g] ?? ''}\n(${l('ساڵی کارگە ← کۆی گشتی', 'factory years → total years', 'سنوات المصنع ← الإجمالي', 'fabrika yılı → toplam yıl')[g]}: ${rows})`;
     }),
   },
   {
     id: 'plans',
-    keys: ['plan', 'plans', 'maintenance contract', 'monthly', 'outsourcing', 'پلان', 'گرێبەست', 'خطة', 'عقد صيانة'],
-    title: l('شێوازەکانی هاوکاری', 'Ways to work with us', 'أنماط التعاون'),
+    keys: ['plan', 'plans', 'maintenance contract', 'monthly', 'outsourcing', 'bakım sözleşmesi', 'aylık', 'dış kaynak', 'پلان', 'گرێبەست', 'خطة', 'عقد صيانة'],
+    title: l('شێوازەکانی هاوکاری', 'Ways to work with us', 'أنماط التعاون', 'Bizimle çalışma yolları'),
     text: perLang((g) => healthcare.plans.map((p) => `${p.id}. ${p.title[g]} — ${p.sub[g]}`).join('\n')),
   },
   {
     id: 'clients',
-    keys: ['client', 'clients', 'projects', 'portfolio', 'worked with', 'references', 'کڕیار', 'پرۆژەکان', 'عملاء', 'مشاريع', 'أعمال'],
-    title: l('کڕیار و پرۆژەکان', 'Clients and projects', 'العملاء والمشاريع'),
+    keys: ['client', 'clients', 'projects', 'portfolio', 'worked with', 'references', 'müşteri', 'projeler', 'referans', 'کڕیار', 'پرۆژەکان', 'عملاء', 'مشاريع', 'أعمال'],
+    title: l('کڕیار و پرۆژەکان', 'Clients and projects', 'العملاء والمشاريع', 'Müşteriler ve projeler'),
     text: perLang((g) => {
-      const name = (p: (typeof portfolio)[number]) => (g === 'ku' ? p.nameKu : g === 'ar' ? p.nameAr : p.nameEn);
-      const loc = (p: (typeof portfolio)[number]) => (g === 'ku' ? p.location : g === 'ar' ? p.locationAr : p.locationEn);
-      return portfolio.map((p) => `• ${name(p)} (${loc(p)}): ${p.sectors.map((x) => sectorLabels[x]?.[g] ?? x).join(g === 'en' ? ', ' : '، ')}`).join('\n');
+      return portfolio.map((p) => `• ${clientName(p, g)} (${clientLocation(p, g)}): ${p.sectors.map((x) => sectorLabels[x]?.[g] ?? x).join(g === 'en' || g === 'tr' ? ', ' : '، ')}`).join('\n');
     }),
   },
   {
     id: 'contact',
-    keys: ['contact', 'phone', 'call', 'email', 'whatsapp', 'number', 'پەیوەندی', 'ژمارە', 'تەلەفۆن', 'ئیمەیڵ', 'واتسئەپ', 'وەتسئەپ', 'اتصال', 'اتصل', 'هاتف', 'رقم', 'تواصل', 'واتساب'],
-    title: l('پەیوەندی', 'Contact', 'التواصل'),
+    keys: ['contact', 'phone', 'call', 'email', 'whatsapp', 'number', 'iletişim', 'telefon', 'numara', 'e-posta', 'ulaş', 'پەیوەندی', 'ژمارە', 'تەلەفۆن', 'ئیمەیڵ', 'واتسئەپ', 'وەتسئەپ', 'اتصال', 'اتصل', 'هاتف', 'رقم', 'تواصل', 'واتساب'],
+    title: l('پەیوەندی', 'Contact', 'التواصل', 'İletişim'),
     text: perLang(
       (g) =>
-        `${l('واتسئەپ', 'WhatsApp', 'واتساب')[g]}: ${whatsappNumbers.join(' / ')}\n${addr[g]}\n${l(
+        `${l('واتسئەپ', 'WhatsApp', 'واتساب', 'WhatsApp')[g]}: ${whatsappNumbers.join(' / ')}\n${addr[g]}\n${l(
           'ئیمەیڵمان نییە؛ لە واتسئەپ یان فۆرمی پەیوەندییەوە نامە بنێرە.',
           'We do not use email; message us on WhatsApp or through the contact form.',
-          'لا نستخدم البريد الإلكتروني؛ راسلنا على واتساب أو عبر نموذج التواصل.'
+          'لا نستخدم البريد الإلكتروني؛ راسلنا على واتساب أو عبر نموذج التواصل.',
+          'E-posta kullanmıyoruz; bize WhatsApp\'tan veya iletişim formu aracılığıyla yazın.'
         )[g]}`
     ),
   },
   {
     id: 'location',
-    keys: ['where', 'location', 'address', 'office', 'erbil', 'map', 'کوێ', 'ناونیشان', 'هەولێر', 'ئۆفیس', 'اين', 'أين', 'عنوان', 'موقع', 'أربيل', 'اربيل'],
-    title: l('ناونیشان', 'Location', 'الموقع'),
+    keys: ['where', 'location', 'address', 'office', 'erbil', 'map', 'nerede', 'adres', 'konum', 'ofis', 'کوێ', 'ناونیشان', 'هەولێر', 'ئۆفیس', 'اين', 'أين', 'عنوان', 'موقع', 'أربيل', 'اربيل'],
+    title: l('ناونیشان', 'Location', 'الموقع', 'Konum'),
     text: addr,
   },
   {
     id: 'pricing',
-    keys: ['price', 'pricing', 'cost', 'quote', 'quotation', 'how much', 'budget', 'نرخ', 'تێچوو', 'چەندە', 'سعر', 'أسعار', 'اسعار', 'تكلفة', 'عرض سعر', 'كم'],
-    title: l('نرخ', 'Pricing', 'الأسعار'),
+    keys: ['price', 'pricing', 'cost', 'quote', 'quotation', 'how much', 'budget', 'fiyat', 'ücret', 'maliyet', 'teklif', 'ne kadar', 'bütçe', 'نرخ', 'تێچوو', 'چەندە', 'سعر', 'أسعار', 'اسعار', 'تكلفة', 'عرض سعر', 'كم'],
+    title: l('نرخ', 'Pricing', 'الأسعار', 'Fiyatlandırma'),
     text: perLang((g) =>
       l(
         'نرخ و ماوەی جێبەجێکردن دوای سەردانی شوێن و بینینی پێکهاتەی پرۆژەکە دیاری دەکرێن. فۆرمەکە پڕ بکەرەوە یان لە واتسئەپ نامەمان بۆ بنێرە.',
         'Price and schedule are set after a site visit, based on the scope of your project. Send the form or message us on WhatsApp.',
-        'يُحدَّد السعر ومدة التنفيذ بعد زيارة الموقع وحسب نطاق المشروع. أرسل النموذج أو راسلنا على واتساب.'
+        'يُحدَّد السعر ومدة التنفيذ بعد زيارة الموقع وحسب نطاق المشروع. أرسل النموذج أو راسلنا على واتساب.',
+        'Fiyat ve takvim, projenizin kapsamına göre saha ziyaretinden sonra belirlenir. Formu gönderin veya bize WhatsApp\'tan yazın.'
       )[g]
     ),
   },
 ];
 
 export const suggestions: { id: string; label: L10n }[] = [
-  { id: 'services', label: l('چی خزمەتگوزاری هەیە؟', 'What services do you offer?', 'ما هي خدماتكم؟') },
-  { id: 'or', label: l('هۆڵی نەشتەرگەری دروست دەکەن؟', 'Do you build operating rooms?', 'هل تنفذون غرف العمليات؟') },
-  { id: 'solar', label: l('سۆلار بۆ ماڵەکەم دادەنێن؟', 'Can you install solar at home?', 'هل تركّبون طاقة شمسية للمنزل؟') },
-  { id: 'pricing', label: l('نرخ چۆن دیاری دەکرێت؟', 'How is pricing decided?', 'كيف تُحدد الأسعار؟') },
+  { id: 'services', label: l('چی خزمەتگوزاری هەیە؟', 'What services do you offer?', 'ما هي خدماتكم؟', 'Hangi hizmetleri sunuyorsunuz?') },
+  { id: 'or', label: l('هۆڵی نەشتەرگەری دروست دەکەن؟', 'Do you build operating rooms?', 'هل تنفذون غرف العمليات؟', 'Ameliyathane kuruyor musunuz?') },
+  { id: 'solar', label: l('سۆلار بۆ ماڵەکەم دادەنێن؟', 'Can you install solar at home?', 'هل تركّبون طاقة شمسية للمنزل؟', 'Eve güneş paneli kurabilir misiniz?') },
+  { id: 'pricing', label: l('نرخ چۆن دیاری دەکرێت؟', 'How is pricing decided?', 'كيف تُحدد الأسعار؟', 'Fiyat nasıl belirleniyor?') },
 ];
 
 export const chatText = {
-  title: l('یاریدەدەری KST', 'KST Assistant', 'مساعد KST'),
-  subtitle: l('پرسیار دەربارەی کارەکانمان بکە', 'Ask about our work', 'اسأل عن أعمالنا'),
-  open: l('کردنەوەی چات', 'Open chat', 'افتح المحادثة'),
-  close: l('داخستن', 'Close', 'إغلاق'),
-  placeholder: l('پرسیارەکەت بنووسە...', 'Type your question...', 'اكتب سؤالك...'),
-  send: l('ناردن', 'Send', 'إرسال'),
+  title: l('یاریدەدەری KST', 'KST Assistant', 'مساعد KST', 'KST Asistanı'),
+  subtitle: l('پرسیار دەربارەی کارەکانمان بکە', 'Ask about our work', 'اسأل عن أعمالنا', 'İşlerimiz hakkında sorun'),
+  open: l('کردنەوەی چات', 'Open chat', 'افتح المحادثة', 'Sohbeti aç'),
+  close: l('داخستن', 'Close', 'إغلاق', 'Kapat'),
+  placeholder: l('پرسیارەکەت بنووسە...', 'Type your question...', 'اكتب سؤالك...', 'Sorunuzu yazın...'),
+  send: l('ناردن', 'Send', 'إرسال', 'Gönder'),
   hello: l(
     'سڵاو! من یاریدەدەری KST م. دەربارەی هەر ٨ بوارەکەمان پرسیار بکە: ساردکەرەوە، بیناسازی، کارەبا و سۆلار، هۆڵی نەشتەرگەری، ئامێری پزیشکی، ئایتی، بەڕێوەبردن، پاککردنەوە و ستاف.',
     "Hello! I'm the KST assistant. Ask me about any of our eight fields: HVAC, construction, electrical and solar, operating rooms, medical equipment, IT, management setup, cleaning and staffing.",
-    'مرحباً! أنا مساعد KST. اسألني عن أي من مجالاتنا الثمانية: التكييف، البناء، الكهرباء والطاقة الشمسية، غرف العمليات، الأجهزة الطبية، تقنية المعلومات، الأنظمة الإدارية، التنظيف والعمالة.'
+    'مرحباً! أنا مساعد KST. اسألني عن أي من مجالاتنا الثمانية: التكييف، البناء، الكهرباء والطاقة الشمسية، غرف العمليات، الأجهزة الطبية، تقنية المعلومات، الأنظمة الإدارية، التنظيف والعمالة.',
+    'Merhaba! Ben KST asistanıyım. Sekiz alanımızdan herhangi biri hakkında soru sorabilirsiniz: HVAC, inşaat, elektrik ve güneş enerjisi, ameliyathaneler, tıbbi cihazlar, BT, yönetim kurulumu, temizlik ve personel.'
   ),
   fallback: l(
     'بەڵێ، تیمەکەمان دەتوانێت لەم بارەیەوە یارمەتیت بدات. لە بەشی پەیوەندی لە واتسئەپ نامەمان بۆ بنێرە یان فۆرمەکە پڕ بکەرەوە.',
     'Yes, our team can help you with this. Message us on WhatsApp in the Contact section, or send the form.',
-    'نعم، يمكن لفريقنا مساعدتك في ذلك. راسلنا على واتساب في قسم التواصل أو أرسل النموذج.'
+    'نعم، يمكن لفريقنا مساعدتك في ذلك. راسلنا على واتساب في قسم التواصل أو أرسل النموذج.',
+    'Evet, ekibimiz bu konuda size yardımcı olabilir. İletişim bölümünden bize WhatsApp\'tan yazın veya formu gönderin.'
   ),
-  thinking: l('دەنووسێت...', 'Typing…', 'يكتب…'),
-  call: l('واتسئەپ', 'WhatsApp', 'واتساب'),
-  quote: l('داوای نرخ بکە', 'Request a quote', 'اطلب عرض سعر'),
-  note: l('وەڵامەکان لەسەر زانیاری ماڵپەڕەکەن. نرخ لەسەر پرۆژەکە دادەنرێت.', 'Answers come from the information on this site. Pricing depends on the project.', 'الإجابات مبنية على معلومات الموقع. السعر حسب المشروع.'),
+  thinking: l('دەنووسێت...', 'Typing…', 'يكتب…', 'Yazıyor…'),
+  call: l('واتسئەپ', 'WhatsApp', 'واتساب', 'WhatsApp'),
+  quote: l('داوای نرخ بکە', 'Request a quote', 'اطلب عرض سعر', 'Teklif isteyin'),
+  note: l('وەڵامەکان لەسەر زانیاری ماڵپەڕەکەن. نرخ لەسەر پرۆژەکە دادەنرێت.', 'Answers come from the information on this site. Pricing depends on the project.', 'الإجابات مبنية على معلومات الموقع. السعر حسب المشروع.', 'Yanıtlar bu sitedeki bilgilere dayanır. Fiyat projeye göre değişir.'),
 };
 
 const norm = (s: string) =>
   s
     .toLowerCase()
+    .replace(/\u0307/g, '')
+    .replace(/ı/g, 'i')
     .replace(/[ً-ٟـ]/g, '')
     .replace(/[أإآ]/g, 'ا')
     .replace(/ى/g, 'ي')
@@ -208,11 +215,11 @@ export function localAnswer(question: string, lang: Lang): { text: string; match
   };
 }
 
-/** Plain-text knowledge for the AI model's system prompt (English, with the Kurdish and Arabic names). */
+/** Plain-text knowledge for the AI model's system prompt (English, with the Kurdish, Arabic and Turkish names). */
 export function factSheet(): string {
   const field = (s: Service, i: number) =>
     [
-      `### ${i + 1}. ${s.name.en} | Kurdish: ${s.name.ku} | Arabic: ${s.name.ar}`,
+      `### ${i + 1}. ${s.name.en} | Kurdish: ${s.name.ku} | Arabic: ${s.name.ar} | Turkish: ${s.name.tr}`,
       `Link: /services/${s.slug}`,
       `Summary: ${s.summary.en}`,
       ...s.groups.map((g) => `${g.title.en}: ${g.items.map((it) => (it.title ? `${it.title.en} (${it.text.en})` : it.text.en)).join('; ')}`),

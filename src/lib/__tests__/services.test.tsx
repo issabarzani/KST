@@ -19,11 +19,14 @@ describe('the eight KST fields', () => {
     ]);
   });
 
-  it('have every text in Kurdish, English and Arabic', () => {
-    const check = (x: { ku: string; en: string; ar: string }) => {
+  it('have every text in Kurdish, English, Arabic and Turkish', () => {
+    const check = (x: { ku: string; en: string; ar: string; tr: string }) => {
       expect(x.ku.trim()).not.toBe('');
       expect(x.en.trim()).not.toBe('');
       expect(x.ar.trim()).not.toBe('');
+      expect(x.tr.trim()).not.toBe('');
+      // a long Turkish text identical to the English one was never translated
+      if (x.en.length > 25) expect(x.tr, x.en).not.toBe(x.en);
     };
     for (const s of services) {
       [s.name, s.summary, s.tagline, s.intro, ...s.bullets].forEach(check);
@@ -53,7 +56,7 @@ describe('the eight KST fields', () => {
 
   it('never mention plumbing', () => {
     const all = JSON.stringify(services).toLowerCase();
-    expect(all).not.toMatch(/plumbing|پلەمبینگ|سباكة/);
+    expect(all).not.toMatch(/plumbing|پلەمبینگ|سباكة|sıhhi tesisat|su tesisatı/);
   });
 
   it('have a drawn layer for every sub-service', () => {
@@ -69,7 +72,7 @@ describe('the eight KST fields', () => {
 });
 
 describe('language addresses', () => {
-  it('map between Kurdish, English and Arabic', () => {
+  it('map between Kurdish, English, Arabic and Turkish', () => {
     expect(localize('/services/hvac', 'en')).toBe('/en/services/hvac');
     expect(localize('/en/services/hvac', 'ar')).toBe('/ar/services/hvac');
     expect(localize('/ar/services/hvac', 'ku')).toBe('/services/hvac');
@@ -79,5 +82,11 @@ describe('language addresses', () => {
     expect(langFromPath('/ar/services/it-systems')).toBe('ar');
     expect(langFromPath('/english')).toBe('ku');
     expect(stripLang('/en')).toBe('/');
+    expect(localize('/services/hvac', 'tr')).toBe('/tr/services/hvac');
+    expect(localize('/tr/services/hvac', 'ar')).toBe('/ar/services/hvac');
+    expect(localize('/tr', 'ku')).toBe('/');
+    expect(langFromPath('/tr/services/hvac')).toBe('tr');
+    expect(langFromPath('/tr')).toBe('tr');
+    expect(langFromPath('/travel')).toBe('ku');
   });
 });

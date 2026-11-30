@@ -10,9 +10,9 @@ import ProdNotFoundPage from './pages/_404';
 
 const NotFoundPage = ProdNotFoundPage;
 
-// Kurdish lives at the root, English under /en and Arabic under /ar (see src/lib/lang-context.tsx).
+// Kurdish lives at the root, English under /en, Arabic under /ar and Turkish under /tr (see src/lib/lang-context.tsx).
 // Every service page is listed by name, so a mistyped address falls through to the 404 page.
-const prefixes = ['', '/en', '/ar'];
+const prefixes = ['', '/en', '/ar', '/tr'];
 
 export const routes: RouteObject[] = [
   ...prefixes.flatMap<RouteObject>((p) => [

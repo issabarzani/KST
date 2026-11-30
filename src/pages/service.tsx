@@ -19,9 +19,9 @@ import {
   Timeline,
 } from '@/components/service/ServiceSections';
 
-const BRAND = { ku: 'تیمی خزمەتگوزاری کوردستان', en: 'Kurdistan Service Team', ar: 'تيم خدمة كردستان' };
+const BRAND = { ku: 'تیمی خزمەتگوزاری کوردستان', en: 'Kurdistan Service Team', ar: 'تيم خدمة كردستان', tr: 'Kurdistan Service Team' };
 
-/** One page per KST field: /services/<slug> (and /en/..., /ar/...). */
+/** One page per KST field: /services/<slug> (and /en/..., /ar/..., /tr/...). */
 export default function ServicePage({ slug }: { slug: ServiceSlug }) {
   const { lang } = useLang();
   const svc = getService(slug)!;

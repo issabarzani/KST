@@ -4,6 +4,7 @@ import { MapPin, Search } from 'lucide-react';
 import { portfolio } from 'virtual:content';
 import { useLang, servicePath } from '@/lib/lang-context';
 import { clientsSection, sectorLabels } from '@/lib/i18n';
+import { clientName, clientLocation, clientNames } from '@/lib/localized';
 import { services, type Service, type ServiceSlug } from '@/lib/services';
 import { accentTokens } from '@/lib/color';
 import { stagger } from '@/lib/reveal';
@@ -29,11 +30,11 @@ export default function Clients() {
   const matches = portfolio.filter(
     (p) =>
       (filter === 'all' || fieldsOf(p).some((s) => s.slug === filter)) &&
-      (!q || [p.nameKu, p.nameEn, p.nameAr].some((n) => n.toLowerCase().includes(q)))
+      (!q || clientNames(p).some((n) => n.toLowerCase().includes(q)))
   );
-  const nameOf = (p: Client) => (lang === 'ku' ? p.nameKu : lang === 'ar' ? p.nameAr : p.nameEn);
-  const locOf = (p: Client) => (lang === 'ku' ? p.location : lang === 'ar' ? p.locationAr : p.locationEn);
-  const sep = lang === 'en' ? ', ' : '، ';
+  const nameOf = (p: Client) => clientName(p, lang);
+  const locOf = (p: Client) => clientLocation(p, lang);
+  const sep = lang === 'en' || lang === 'tr' ? ', ' : '، ';
 
   const chip = (active: boolean) =>
     `inline-flex min-h-[40px] items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors ${

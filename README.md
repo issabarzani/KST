@@ -2,7 +2,7 @@
 
 **Publishing:** see `DEPLOY.md` (Cloudflare Pages + GitHub; build command `npm run build:static`, output `dist/client`).
 
-Trilingual (Kurdish Sorani, English, Arabic) marketing site for KST, built with Vite, React and Tailwind.
+Four-language (Kurdish Sorani, English, Arabic, Turkish) marketing site for KST, built with Vite, React and Tailwind.
 
 ## Run
     npm install
@@ -10,9 +10,9 @@ Trilingual (Kurdish Sorani, English, Arabic) marketing site for KST, built with 
     npm run build    # production build (client + server)
 
 ## Where things live
-- `src/lib/i18n.ts` — all page text in Kurdish / English / Arabic. Edit wording here.
+- `src/lib/i18n.ts` — all page text in Kurdish / English / Arabic / Turkish. Edit wording here.
 - `src/content/pages/home.json` and `src/content/data/portfolio.json` — contact details, hero text, client list.
-- `src/lib/proposals.ts` — the HVAC and Healthcare proposals (Kurdish / English / Arabic).
+- `src/lib/proposals.ts` — the HVAC and Healthcare proposals (Kurdish / English / Arabic / Turkish).
 - `docs/PROPOSAL_SOURCE.md` — full original information kept from the former Zone Service Company documents.
 - `ADDING_WORKS.md` and `projects-manager.html` — how to add and remove clients.
 - `src/components/home/` — Hero, About, Services, Clients, Contact sections.
@@ -24,7 +24,7 @@ The contact form sends requests to Formspree (`https://formspree.io/f/mdeejylp`)
 
 ## AI assistant (chat button)
 
-A gold chat button sits bottom-corner on every page. It answers in Kurdish, English or Arabic about services, proposals, guarantees, clients and contact details.
+A gold chat button sits bottom-corner on every page. It answers in Kurdish, English, Arabic or Turkish about services, proposals, guarantees, clients and contact details.
 
 - Its facts come from the same files as the site (`src/lib/i18n.ts`, `src/lib/proposals.ts`, `portfolio.json`, `home.json`) through `src/lib/kb.ts`. Edit the site and the assistant learns it.
 - **Built-in mode** (default, no setup): answers by matching keywords. It never fails.

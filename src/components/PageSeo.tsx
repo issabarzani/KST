@@ -2,7 +2,7 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { HTML_LANG, LANGS, localize, type Lang } from '@/lib/lang-context';
 
 export const SITE = 'https://kurdistanserviceteam.com';
-const OG_LOCALE: Record<Lang, string> = { ku: 'ckb_IQ', en: 'en_US', ar: 'ar_IQ' };
+const OG_LOCALE: Record<Lang, string> = { ku: 'ckb_IQ', en: 'en_US', ar: 'ar_IQ', tr: 'tr_TR' };
 
 /** Absolute address of a page in a language, e.g. abs('/services/hvac', 'en') */
 export const abs = (path: string, lang: Lang) => {
@@ -12,7 +12,7 @@ export const abs = (path: string, lang: Lang) => {
 
 /**
  * Title, description, social preview, language alternates and structured data for one page.
- * `path` is the Kurdish (default) address; the English and Arabic ones are derived from it.
+ * `path` is the Kurdish (default) address; the English, Arabic and Turkish ones are derived from it.
  * The canonical link itself is added by the server for the exact address that was rendered.
  */
 export default function PageSeo({

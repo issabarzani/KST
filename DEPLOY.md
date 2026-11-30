@@ -7,7 +7,7 @@
 
 | | Cloudflare Pages | GitHub Pages |
 |---|---|---|
-| ماڵپەڕ، فۆرمی Formspree، سێ زمانەکە | کار دەکات | کار دەکات |
+| ماڵپەڕ، فۆرمی Formspree، چوار زمانەکە | کار دەکات | کار دەکات |
 | یاریدەدەری AI (وەڵامی زیرەک) | کار دەکات (`functions/api/chat.js`) | ناتوانێت، تەنیا وەڵامی ئامادە |
 | هێدەری ئاسایش (`_headers`) و پەڕەی 404 | هەیە | هێدەر نییە |
 | خێرایی و SSL | تۆڕی جیهانی Cloudflare، SSL بەخۆڕایی | باش |
@@ -98,10 +98,10 @@ npx wrangler pages dev dist/client   # تاقیکردنەوە لەسەر کۆم�
 SITE_URL=https://other-domain.com npm run build:static   # دۆمەینێکی تر
 ```
 
-- `scripts/build-static.mjs`: بیلد، هەموو پەڕەکان بە سێ زمان وەک HTMLی ئامادە (`index.html`، `en.html`، `ar.html`، `services/<slug>.html`، `en/services/...`، `ar/services/...`، و `404.html` بۆ هەر زمانێک)، `robots.txt`، `sitemap.xml` (لەگەڵ hreflang)، `_redirects`، و `functions-lib/chat-config.js`.
+- `scripts/build-static.mjs`: بیلد، هەموو پەڕەکان بە چوار زمان وەک HTMLی ئامادە (`index.html`، `en.html`، `ar.html`، `tr.html`، `services/<slug>.html`، `en/services/...`، `ar/services/...`، `tr/services/...`، و `404.html` بۆ هەر زمانێک)، `robots.txt`، `sitemap.xml` (لەگەڵ hreflang)، `_redirects`، و `functions-lib/chat-config.js`.
 - `src/lib/services.ts`: **تاکە سەرچاوەی ٨ بوارەکە** (ناو، کورتە، خزمەتگوزارییە لاوەکییەکان، هەنگاوەکان، پرسیارە باوەکان، ڕەنگ). کارتەکانی پەڕەی سەرەکی، ٨ پەڕەکە، مێنیو، فووتەر، فۆرمی پەیوەندی و یاریدەدەری AI هەموویان لێرەوە دەخوێننەوە.
 - کڕیارەکانی هەر پەڕەیەک خۆکار لە `src/content/data/portfolio.json` فلتەر دەکرێن (بەپێی `sectors`)؛ کڕیارێک لە یەک شوێنەوە زیاد یان لاببە.
-- ناونیشانەکان: کوردی `/services/hvac`، ئینگلیزی `/en/services/hvac`، عەرەبی `/ar/services/hvac`.
+- ناونیشانەکان: کوردی `/services/hvac`، ئینگلیزی `/en/services/hvac`، عەرەبی `/ar/services/hvac`، تورکی `/tr/services/hvac`.
 - `functions/api/chat.js`: یاریدەدەری AI لەسەر Cloudflare.
 - `public/_headers`: هێدەرەکانی ئاسایش.
 - `npm run build` و `dist/server.bundle.mjs` هێشتا بۆ هۆستینگی Node کار دەکەن.

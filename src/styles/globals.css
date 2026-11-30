@@ -8,6 +8,12 @@
 @import '@fontsource/manrope/latin-600.css';
 @import '@fontsource/manrope/latin-700.css';
 @import '@fontsource/manrope/latin-800.css';
+/* Turkish letters (ğ ş ı İ); the browser fetches these only on pages that use them */
+@import '@fontsource/manrope/latin-ext-400.css';
+@import '@fontsource/manrope/latin-ext-500.css';
+@import '@fontsource/manrope/latin-ext-600.css';
+@import '@fontsource/manrope/latin-ext-700.css';
+@import '@fontsource/manrope/latin-ext-800.css';
 
 @tailwind base;
 @tailwind components;
@@ -134,7 +140,8 @@
   }
 
   /* Kurdish and Arabic need a little more line height than Latin */
-  html[lang='en'] body {
+  html[lang='en'] body,
+  html[lang='tr'] body {
     font-family: var(--font-latin);
     line-height: 1.65;
   }
@@ -147,7 +154,11 @@
   html[lang='en'] h1,
   html[lang='en'] h2,
   html[lang='en'] h3,
-  html[lang='en'] h4 {
+  html[lang='en'] h4,
+  html[lang='tr'] h1,
+  html[lang='tr'] h2,
+  html[lang='tr'] h3,
+  html[lang='tr'] h4 {
     font-family: var(--font-latin);
     letter-spacing: -0.015em;
     line-height: 1.15;
@@ -179,7 +190,8 @@
     @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[var(--radius-button)] px-6 text-[0.95rem] font-semibold transition-colors duration-200;
     font-family: var(--font-heading);
   }
-  html[lang='en'] .btn { font-family: var(--font-latin); }
+  html[lang='en'] .btn,
+  html[lang='tr'] .btn { font-family: var(--font-latin); }
 
   .btn-gold {
     @apply bg-[hsl(var(--gold))] text-[hsl(var(--night))] hover:bg-[hsl(40_70%_66%)];

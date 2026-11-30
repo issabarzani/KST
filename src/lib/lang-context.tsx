@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, type ReactN
 import { useLocation, useNavigate } from 'react-router';
 import { safeStorage } from '@/lib/safe-storage';
 
-export type Lang = 'ku' | 'en' | 'ar';
+export type Lang = 'ku' | 'en' | 'ar' | 'tr';
 
 interface LangContextValue {
   lang: Lang;
@@ -12,17 +12,18 @@ interface LangContextValue {
 const LangContext = createContext<LangContextValue>({ lang: 'ku', setLang: () => {} });
 
 const KEY = 'kst-lang';
-export const HTML_LANG: Record<Lang, [string, 'rtl' | 'ltr']> = { ku: ['ckb', 'rtl'], en: ['en', 'ltr'], ar: ['ar', 'rtl'] };
-export const LANGS: Lang[] = ['ku', 'en', 'ar'];
-const isLang = (v: unknown): v is Lang => v === 'ku' || v === 'en' || v === 'ar';
+export const HTML_LANG: Record<Lang, [string, 'rtl' | 'ltr']> = { ku: ['ckb', 'rtl'], en: ['en', 'ltr'], ar: ['ar', 'rtl'], tr: ['tr', 'ltr'] };
+export const LANGS: Lang[] = ['ku', 'en', 'ar', 'tr'];
+const isLang = (v: unknown): v is Lang => v === 'ku' || v === 'en' || v === 'ar' || v === 'tr';
 
 /*
   Every page has its own address per language, so search engines and shared links open the right one:
     Kurdish (default)  /            /services/hvac
     English            /en          /en/services/hvac
     Arabic             /ar          /ar/services/hvac
+    Turkish            /tr          /tr/services/hvac
 */
-const PREFIX = /^\/(en|ar)(?=\/|$)/;
+const PREFIX = /^\/(en|ar|tr)(?=\/|$)/;
 
 export const langFromPath = (pathname: string): Lang => (PREFIX.exec(pathname)?.[1] as Lang | undefined) ?? 'ku';
 

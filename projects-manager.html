@@ -76,6 +76,8 @@
       <input type="text" id="nameEn" required />
       <label for="nameAr">Name in Arabic</label>
       <input type="text" id="nameAr" dir="rtl" required />
+      <label for="nameTr">Name in Turkish <span class="hint">(leave empty to use the English name)</span></label>
+      <input type="text" id="nameTr" />
 
       <label>Works we did for this client <span class="hint">(tick all that apply)</span></label>
       <div class="works" id="works"></div>
@@ -83,7 +85,7 @@
         <input type="text" id="customWork" placeholder="Other work, e.g. Fire safety" />
         <button type="button" id="addWork" style="flex:0 0 auto">Add</button>
       </div>
-      <div class="hint">A new work name also needs one label line in <code>src/lib/i18n.ts</code> to show in Kurdish and Arabic. See the guide at the bottom.</div>
+      <div class="hint">A new work name also needs one label line in <code>src/lib/i18n.ts</code> to show in Kurdish, Arabic and Turkish. See the guide at the bottom.</div>
 
       <label for="loc">Location</label>
       <select id="loc"></select>
@@ -92,6 +94,7 @@
           <input type="text" id="locKu" dir="rtl" placeholder="Kurdish" />
           <input type="text" id="locEn" placeholder="English" />
           <input type="text" id="locAr" dir="rtl" placeholder="Arabic" />
+          <input type="text" id="locTr" placeholder="Turkish" />
         </div>
       </div>
 
@@ -108,7 +111,7 @@
         <li>In the project, replace <code>src/content/data/portfolio.json</code> with the downloaded file.</li>
         <li>Run <code>npm run build</code> and publish as usual.</li>
       </ol>
-      <p>New works not in the list: add one line to <code>sectorLabels</code> in <code>src/lib/i18n.ts</code>:<br><code>'Fire safety': { ku: '…', en: 'Fire safety', ar: '…' },</code></p>
+      <p>New works not in the list: add one line to <code>sectorLabels</code> in <code>src/lib/i18n.ts</code>:<br><code>'Fire safety': { ku: '…', en: 'Fire safety', ar: '…', tr: '…' },</code></p>
     </details>
   </section>
 
@@ -132,7 +135,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const ORIGINAL = [{"id": "KN2j7wQe9Dm96_RIHA3YF", "nameKu": "هۆتێلی گراند سویس", "nameEn": "Hotel Grand Swiss", "nameAr": "فندق غراند سويس", "sectors": ["Construction"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل"}, {"id": "DqRr6RXd-54-UtMQvi-GR", "nameKu": "نەخۆشخانەی سەلامەتی", "nameEn": "Salamati Hospital", "nameAr": "مستشفى سلامتي", "sectors": ["Medical"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل"}, {"id": "sH4Vn0AhTI3wnlCppbb-m", "nameKu": "سەبا هۆلدینگ", "nameEn": "Saba Holding", "nameAr": "سبا هولدينغ", "sectors": ["Turnkey"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل"}, {"id": "RBcQKCb4bGreuXhG9VVa1", "nameKu": "کلینیکی باران بیوتی", "nameEn": "Baran Beauty Clinic", "nameAr": "عيادة باران للتجميل", "sectors": ["Medical"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل"}, {"id": "nGkrzMGP4cnIdZZteI5Ae", "nameKu": "سێکتەری حکومی هەرێمی کوردستان", "nameEn": "Government Sector KRG", "nameAr": "القطاع الحكومي لإقليم كردستان", "sectors": ["Construction"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل"}, {"id": "AssTQXSyHcxfuJ9LS54Ff", "nameKu": "کمیتەی پارتی دیموکراتی کوردستان", "nameEn": "KDP Committee", "nameAr": "لجنة الحزب الديمقراطي الكردستاني", "sectors": ["Electrical"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل"}, {"id": "5khV1r8PzVRk7sNGCxizc", "nameKu": "کۆرەک تێلیکۆم", "nameEn": "Korek Telecom", "nameAr": "كورك تيليكوم", "sectors": ["IT"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل"}, {"id": "4XGSGZH0oAYp59XhtqRLn", "nameKu": "مێلت بەرگەر و کۆفی", "nameEn": "Melt Burger and Coffee", "nameAr": "ملت برغر وكوفي", "sectors": ["Construction"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل"}];
+const ORIGINAL = [{"id": "Ug54iEYXKMoyWeD-rHPqI", "nameKu": "شامی سەنتەر - نەخۆشخانەی چاو", "nameEn": "Shami Center Eye Hospital", "nameAr": "مستشفى شامي سنتر للعيون", "nameTr": "Shami Center Göz Hastanesi", "sectors": ["HVAC", "Refrigeration"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل", "locationTr": "Erbil"}, {"id": "j_1LKIsvWD-NNJ10AzWtT", "nameKu": "ئێس کوین سەنتەر بیوتی", "nameEn": "S Queen Beauty Center", "nameAr": "مركز إس كوين للتجميل", "nameTr": "S Queen Güzellik Merkezi", "sectors": ["HVAC", "Electrical"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل", "locationTr": "Erbil"}, {"id": "yzPvWCGl1FlZR0ECkfX2q", "nameKu": "بلۆم سەنتەر بیوتی", "nameEn": "Bloom Beauty Center", "nameAr": "مركز بلوم للتجميل", "nameTr": "Bloom Güzellik Merkezi", "sectors": ["Electrical", "Refrigeration"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل", "locationTr": "Erbil"}, {"id": "KN2j7wQe9Dm96_RIHA3YF", "nameKu": "هۆتێلی گراند سویس", "nameEn": "Hotel Grand Swiss", "nameAr": "فندق غراند سويس", "nameTr": "Hotel Grand Swiss", "sectors": ["HVAC", "Electrical", "Refrigeration", "IT"], "location": "پیرمام", "locationEn": "Pirmam", "locationAr": "بيرمام", "locationTr": "Pirmam"}, {"id": "DqRr6RXd-54-UtMQvi-GR", "nameKu": "نەخۆشخانەی سەلامەتی", "nameEn": "Salamati Hospital", "nameAr": "مستشفى سلامتي", "nameTr": "Salamati Hastanesi", "sectors": ["HVAC", "Refrigeration", "CCTV", "Cleanroom", "IT"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل", "locationTr": "Erbil"}, {"id": "5khV1r8PzVRk7sNGCxizc", "nameKu": "کۆرەک تێلیکۆم", "nameEn": "Korek Telecom", "nameAr": "كورك تيليكوم", "nameTr": "Korek Telecom", "sectors": ["Refrigeration"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل", "locationTr": "Erbil"}, {"id": "4XGSGZH0oAYp59XhtqRLn", "nameKu": "مێلت بەرگەر و کۆفی", "nameEn": "Melt Burger and Coffee", "nameAr": "ملت برغر وكوفي", "nameTr": "Melt Burger and Coffee", "sectors": ["Electrical", "Refrigeration", "IT", "Decoration"], "location": "پیرمام", "locationEn": "Pirmam", "locationAr": "بيرمام", "locationTr": "Pirmam"}, {"id": "hOoQPVFAOVCUsSnikevEu", "nameKu": "خان بیوتی سەنتەر", "nameEn": "Khan Beauty Center", "nameAr": "مركز خان للتجميل", "nameTr": "Khan Güzellik Merkezi", "sectors": ["Electrical", "HVAC"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل", "locationTr": "Erbil"}, {"id": "p08-4FkYY_oKjvOSf9ey_", "nameKu": "پرۆتۆکۆڵی حکومەت", "nameEn": "Government Protocol", "nameAr": "البروتوكول الحكومي", "nameTr": "Hükümet Protokolü", "sectors": ["Refrigeration", "Electrical"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل", "locationTr": "Erbil"}, {"id": "dlzhLcM9bp9Xg87l4i96_", "nameKu": "ڕۆ ناز بیوتی سەنتەر", "nameEn": "Ro Naz Beauty Center", "nameAr": "مركز رو ناز للتجميل", "nameTr": "Ro Naz Güzellik Merkezi", "sectors": ["Construction", "Cleanroom", "Electrical", "HVAC", "IT"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل", "locationTr": "Erbil"}, {"id": "sH4Vn0AhTI3wnlCppbb-m", "nameKu": "سەبا هۆلدینگ", "nameEn": "Saba Holding", "nameAr": "سبا هولدينغ", "nameTr": "Saba Holding", "sectors": ["Turnkey"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل", "locationTr": "Erbil"}, {"id": "RBcQKCb4bGreuXhG9VVa1", "nameKu": "کلینیکی باران بیوتی", "nameEn": "Baran Beauty Clinic", "nameAr": "عيادة باران للتجميل", "nameTr": "Baran Güzellik Kliniği", "sectors": ["Medical"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل", "locationTr": "Erbil"}, {"id": "nGkrzMGP4cnIdZZteI5Ae", "nameKu": "سێکتەری حکومی هەرێمی کوردستان", "nameEn": "Government Sector KRG", "nameAr": "القطاع الحكومي لإقليم كردستان", "nameTr": "KBY Kamu Sektörü", "sectors": ["Construction"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل", "locationTr": "Erbil"}, {"id": "AssTQXSyHcxfuJ9LS54Ff", "nameKu": "کمیتەی پارتی دیموکراتی کوردستان", "nameEn": "KDP Committee", "nameAr": "لجنة الحزب الديمقراطي الكردستاني", "nameTr": "KDP Komitesi", "sectors": ["Electrical"], "location": "هەولێر", "locationEn": "Erbil", "locationAr": "أربيل", "locationTr": "Erbil"}];
 const KEY = 'kst-projects-draft-v1';
 const WORKS = {
   Construction:'Construction', HVAC:'HVAC', Ventilation:'Ventilation', Electrical:'Electrical',
@@ -140,8 +143,8 @@ const WORKS = {
   IT:'IT', Supervision:'Supervision', Turnkey:'Turnkey'
 };
 const LOCS = [
-  ['هەولێر','Erbil','أربيل'],['سلێمانی','Sulaymaniyah','السليمانية'],['دهۆک','Duhok','دهوك'],
-  ['هەڵەبجە','Halabja','حلبجة'],['سۆران','Soran','سوران'],['کۆیە','Koya','كويسنجق'],['زاخۆ','Zakho','زاخو']
+  ['هەولێر','Erbil','أربيل','Erbil'],['پیرمام','Pirmam','بيرمام','Pirmam'],['سلێمانی','Sulaymaniyah','السليمانية','Süleymaniye'],['دهۆک','Duhok','دهوك','Duhok'],
+  ['هەڵەبجە','Halabja','حلبجة','Halepçe'],['سۆران','Soran','سوران','Soran'],['کۆیە','Koya','كويسنجق','Koysancak'],['زاخۆ','Zakho','زاخو','Zaho']
 ];
 const $ = (id) => document.getElementById(id);
 let data = clone(ORIGINAL);
@@ -184,7 +187,7 @@ function render(){
   f.innerHTML='<option value="">All works</option>'+allWorks().filter(w=>data.some(d=>d.sectors.includes(w))).map(w=>`<option value="${esc(w)}">${esc(WORKS[w]||w)}</option>`).join('');
   f.value=cur;
   const q=$('search').value.trim().toLowerCase(), fw=f.value;
-  const list=data.filter(d=>(!fw||d.sectors.includes(fw))&&(!q||[d.nameKu,d.nameEn,d.nameAr].some(n=>n.toLowerCase().includes(q))));
+  const list=data.filter(d=>(!fw||d.sectors.includes(fw))&&(!q||[d.nameKu,d.nameEn,d.nameAr,d.nameTr||''].some(n=>n.toLowerCase().includes(q))));
   $('rows').innerHTML=list.map(d=>`<tr>
     <td><b>${esc(d.nameEn)}</b><div class="ku">${esc(d.nameKu)}</div></td>
     <td>${d.sectors.map(s=>`<span class="tag">${esc(WORKS[s]||s)}</span>`).join('')}</td>
@@ -212,10 +215,10 @@ $('form').addEventListener('submit',(e)=>{
   const sectors=[...document.querySelectorAll('#works input:checked')].map(i=>i.value);
   if(!sectors.length){ toast('Tick at least one work.'); return; }
   let loc;
-  if($('loc').value==='other'){ loc=[$('locKu').value.trim(),$('locEn').value.trim(),$('locAr').value.trim()]; if(loc.some(x=>!x)){toast('Fill the location in all three languages.');return;} }
+  if($('loc').value==='other'){ loc=[$('locKu').value.trim(),$('locEn').value.trim(),$('locAr').value.trim(),$('locTr').value.trim()]; if(loc.slice(0,3).some(x=>!x)){toast('Fill the location in Kurdish, English and Arabic.');return;} loc[3]=loc[3]||loc[1]; }
   else loc=LOCS[+$('loc').value];
   const rec={ id:editing||uniqueId($('nameEn').value), nameKu:$('nameKu').value.trim(), nameEn:$('nameEn').value.trim(), nameAr:$('nameAr').value.trim(),
-    sectors, location:loc[0], locationEn:loc[1], locationAr:loc[2] };
+    nameTr:$('nameTr').value.trim()||$('nameEn').value.trim(), sectors, location:loc[0], locationEn:loc[1], locationAr:loc[2], locationTr:loc[3]||loc[1] };
   if(editing){ const i=data.findIndex(d=>d.id===editing); data[i]=rec; toast('Client updated.'); }
   else { data.unshift(rec); toast('Client added at the top of the list.'); }
   persist(); resetForm();
@@ -225,10 +228,10 @@ $('rows').addEventListener('click',(e)=>{
   const ed=e.target.closest('[data-edit]'), dl=e.target.closest('[data-del]');
   if(ed){
     const d=data.find(x=>x.id===ed.dataset.edit); editing=d.id;
-    $('nameKu').value=d.nameKu; $('nameEn').value=d.nameEn; $('nameAr').value=d.nameAr;
+    $('nameKu').value=d.nameKu; $('nameEn').value=d.nameEn; $('nameAr').value=d.nameAr; $('nameTr').value=d.nameTr||'';
     renderWorks(d.sectors);
     const i=LOCS.findIndex(l=>l[1]===d.locationEn); renderLoc(i>=0?i:'other');
-    if(i<0){ $('locKu').value=d.location; $('locEn').value=d.locationEn; $('locAr').value=d.locationAr; }
+    if(i<0){ $('locKu').value=d.location; $('locEn').value=d.locationEn; $('locAr').value=d.locationAr; $('locTr').value=d.locationTr||''; }
     $('formTitle').textContent='Edit client'; $('saveBtn').textContent='Save changes'; $('cancelBtn').hidden=false;
     $('nameEn').focus(); window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -238,7 +241,7 @@ $('rows').addEventListener('click',(e)=>{
   }
 });
 $('search').addEventListener('input',render); $('filterWork').addEventListener('change',render);
-function json(){ return JSON.stringify(data.map(d=>({id:d.id,nameKu:d.nameKu,nameEn:d.nameEn,nameAr:d.nameAr,sectors:d.sectors,location:d.location,locationEn:d.locationEn,locationAr:d.locationAr})),null,2)+'\n'; }
+function json(){ return JSON.stringify(data.map(d=>({id:d.id,nameKu:d.nameKu,nameEn:d.nameEn,nameAr:d.nameAr,nameTr:d.nameTr||d.nameEn,sectors:d.sectors,location:d.location,locationEn:d.locationEn,locationAr:d.locationAr,locationTr:d.locationTr||d.locationEn})),null,2)+'\n'; }
 $('downloadBtn').addEventListener('click',()=>{
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([json()],{type:'application/json'})); a.download='portfolio.json'; a.click(); URL.revokeObjectURL(a.href);
   toast('Downloaded. Replace src/content/data/portfolio.json with it.');
@@ -250,8 +253,8 @@ $('importFile').addEventListener('change',async(e)=>{
   try{
     const arr=JSON.parse(await file.text());
     if(!Array.isArray(arr)) throw new Error('not a list');
-    data=arr.map(r=>({ id:r.id||uniqueId(r.nameEn||'client'), nameKu:r.nameKu||'', nameEn:r.nameEn||'', nameAr:r.nameAr||'',
-      sectors:Array.isArray(r.sectors)?r.sectors:(r.sector?[r.sector]:[]), location:r.location||'', locationEn:r.locationEn||'', locationAr:r.locationAr||'' }));
+    data=arr.map(r=>({ id:r.id||uniqueId(r.nameEn||'client'), nameKu:r.nameKu||'', nameEn:r.nameEn||'', nameAr:r.nameAr||'', nameTr:r.nameTr||'',
+      sectors:Array.isArray(r.sectors)?r.sectors:(r.sector?[r.sector]:[]), location:r.location||'', locationEn:r.locationEn||'', locationAr:r.locationAr||'', locationTr:r.locationTr||'' }));
     persist(); toast(`Opened ${data.length} clients.`);
   }catch(err){ toast('That file is not a valid portfolio.json.'); }
   e.target.value='';

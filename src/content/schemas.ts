@@ -71,10 +71,12 @@ export const schemas = {
       "nameKu": z.string(),
       "nameEn": z.string(),
       "nameAr": z.string(),
+      "nameTr": z.string().optional(),
       "sectors": z.array(z.string()).min(1),
       "location": z.string(),
       "locationEn": z.string(),
-      "locationAr": z.string()
+      "locationAr": z.string(),
+      "locationTr": z.string().optional()
     }))
   }
 };

@@ -91,24 +91,25 @@ function initTracking(): void {
   }, true);
 }
 
-type BannerLang = 'ku' | 'en' | 'ar';
+type BannerLang = 'ku' | 'en' | 'ar' | 'tr';
 const bannerText: Record<'title' | 'body' | 'accept' | 'decline' | 'label', Record<BannerLang, string>> = {
-  title: { ku: 'کووکیز', en: 'Cookies', ar: 'ملفات تعريف الارتباط' },
+  title: { ku: 'کووکیز', en: 'Cookies', ar: 'ملفات تعريف الارتباط', tr: 'Çerezler' },
   body: {
     ku: 'ئەم ماڵپەڕە کووکیز و ئامرازی هاوشێوە بەکاردێنێت بۆ کارکردنی بنەڕەتی ماڵپەڕەکە و بۆ تێگەیشتن لەوەی سەردانکەران چۆن بەکاری دێنن. بە کرتەکردن لە «ڕازیم» ڕەزامەندی دەدەیت بە بەکارهێنانیان بۆ ڕیکلام، شیکاری و پشتگیری.',
     en: 'We use cookies and similar tools to run essential site features and to understand how visitors use the site. By clicking Accept, you agree to their use for advertising, analytics and support.',
     ar: 'يستخدم هذا الموقع ملفات تعريف الارتباط وأدوات مشابهة لتشغيل الخدمات الأساسية ولفهم كيفية استخدام الزوار للموقع. بالنقر على «موافق» فإنك توافق على استخدامها للإعلان والتحليلات والدعم.',
+    tr: 'Sitenin temel özelliklerini çalıştırmak ve ziyaretçilerin siteyi nasıl kullandığını anlamak için çerezler ve benzeri araçlar kullanıyoruz. Kabul Et\'e tıklayarak bunların reklam, analiz ve destek amacıyla kullanılmasını kabul etmiş olursunuz.',
   },
-  accept: { ku: 'ڕازیم', en: 'Accept', ar: 'موافق' },
-  decline: { ku: 'ڕەتکردنەوە', en: 'Decline', ar: 'رفض' },
-  label: { ku: 'ڕەزامەندی کووکیز', en: 'Cookie consent', ar: 'الموافقة على ملفات تعريف الارتباط' },
+  accept: { ku: 'ڕازیم', en: 'Accept', ar: 'موافق', tr: 'Kabul Et' },
+  decline: { ku: 'ڕەتکردنەوە', en: 'Decline', ar: 'رفض', tr: 'Reddet' },
+  label: { ku: 'ڕەزامەندی کووکیز', en: 'Cookie consent', ar: 'الموافقة على ملفات تعريف الارتباط', tr: 'Çerez onayı' },
 };
 
 /* The banner sits outside the language provider, so it follows the <html lang> attribute */
 function useHtmlLang(): BannerLang {
   const read = (): BannerLang => {
     const l = typeof document !== 'undefined' ? document.documentElement.lang : 'ckb';
-    return l === 'en' ? 'en' : l === 'ar' ? 'ar' : 'ku';
+    return l === 'en' || l === 'ar' || l === 'tr' ? l : 'ku';
   };
   const [lang, setLang] = useState<BannerLang>(read);
   useEffect(() => {
