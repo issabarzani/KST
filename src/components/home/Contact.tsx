@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useLocation } from 'react-router';
-import { CheckCircle2, Loader2, MapPin } from 'lucide-react';
+import { CheckCircle2, Loader2, Mail, MapPin } from 'lucide-react';
 import { useLang } from '@/lib/lang-context';
 import { contactSection as c, servicesSection } from '@/lib/i18n';
 import { getService, isServiceSlug, services } from '@/lib/services';
 import { CONTACT_FORM_ENDPOINT } from '@/config/forms';
-import { waLink, whatsappNumbers } from '@/lib/contact';
+import { contactEmail, waLink, whatsappNumbers } from '@/lib/contact';
 import { address } from '@/lib/localized';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { stagger } from '@/lib/reveal';
@@ -259,6 +259,9 @@ export default function Contact() {
                       {whatsappNumbers.map((p) => (
                         <a key={p} href={waLink(p, c.whatsappHello[lang])} target="_blank" rel="noopener noreferrer" className="ltr-isolate font-bold underline underline-offset-2">{p}</a>
                       ))}
+                      {contactEmail && (
+                        <a href={`mailto:${contactEmail}`} className="ltr-isolate font-bold underline underline-offset-2">{contactEmail}</a>
+                      )}
                     </p>
                   </div>
                 )}
@@ -298,6 +301,26 @@ export default function Contact() {
                     </a>
                   </li>
                 ))}
+                {contactEmail && (
+                  <li>
+                    <a
+                      href={`mailto:${contactEmail}`}
+                      className="group flex items-center gap-4 rounded-md border border-border bg-card p-4 transition-colors hover:border-primary hover:bg-primary/[0.05]"
+                    >
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                        <Mail size={22} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-bold text-muted-foreground">{c.email[lang]}</span>
+                        {/* <wbr> lets the address break after "@" on narrow phones instead of pushing the page sideways */}
+                        <span className="ltr-isolate block text-[0.95rem] font-extrabold text-foreground sm:text-lg" style={{ fontFamily: 'var(--font-latin)' }}>
+                          {contactEmail.split('@')[0]}@<wbr />
+                          {contactEmail.split('@')[1]}
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
 

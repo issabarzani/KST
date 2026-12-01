@@ -144,10 +144,10 @@ export const contactSection = {
   phone: { ku: 'تەلەفۆن', en: 'Phone', ar: 'الهاتف', tr: 'Telefon' } as L10n,
   whatsapp: { ku: 'واتسئەپ', en: 'WhatsApp', ar: 'واتساب', tr: 'WhatsApp' } as L10n,
   whatsappLead: {
-    ku: 'ڕاستەوخۆ لە واتسئەپ نامەمان بۆ بنێرە، یان فۆرمەکە پڕ بکەرەوە.',
-    en: 'Message us directly on WhatsApp, or fill in the form.',
-    ar: 'راسلنا مباشرة على واتساب، أو املأ النموذج.',
-    tr: 'Bize doğrudan WhatsApp\'tan yazın veya formu doldurun.',
+    ku: 'ڕاستەوخۆ لە واتسئەپ یان بە ئیمەیڵ نامەمان بۆ بنێرە، یان فۆرمەکە پڕ بکەرەوە.',
+    en: 'Message us directly on WhatsApp or by email, or fill in the form.',
+    ar: 'راسلنا مباشرة على واتساب أو بالبريد الإلكتروني، أو املأ النموذج.',
+    tr: 'Bize doğrudan WhatsApp\'tan veya e-postayla yazın ya da formu doldurun.',
   } as L10n,
   whatsappChat: { ku: 'نامە بنێرە', en: 'Chat now', ar: 'راسلنا الآن', tr: 'Hemen yazın' } as L10n,
   whatsappHello: {
@@ -156,7 +156,7 @@ export const contactSection = {
     ar: 'مرحباً KST، أود التحدث عن مشروع.',
     tr: 'Merhaba KST, bir proje hakkında konuşmak istiyorum.',
   } as L10n,
-  email: { ku: 'ئیمەیل', en: 'Email', ar: 'البريد الإلكتروني', tr: 'E-posta' } as L10n,
+  email: { ku: 'ئیمەیڵ', en: 'Email', ar: 'البريد الإلكتروني', tr: 'E-posta' } as L10n,
   name: { ku: 'ناو', en: 'Full name', ar: 'الاسم', tr: 'Ad soyad' } as L10n,
   company: { ku: 'کۆمپانیا', en: 'Company', ar: 'الشركة', tr: 'Şirket' } as L10n,
   service: { ku: 'خزمەتگوزاری پێویست', en: 'Service needed', ar: 'الخدمة المطلوبة', tr: 'İhtiyaç duyulan hizmet' } as L10n,

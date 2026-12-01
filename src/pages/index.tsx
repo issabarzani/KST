@@ -8,7 +8,7 @@ import Clients from '@/components/home/Clients';
 import Contact from '@/components/home/Contact';
 import PageSeo, { abs, SITE } from '@/components/PageSeo';
 import { services } from '@/lib/services';
-import { whatsappNumbers } from '@/lib/contact';
+import { contactEmail, whatsappNumbers } from '@/lib/contact';
 import { useLang, type Lang } from '@/lib/lang-context';
 
 const TITLE: Record<Lang, string> = {
@@ -39,6 +39,7 @@ export default function HomePage() {
     image: `${SITE}/assets/og-image.jpg`,
     description: DESC[lang],
     telephone: whatsappNumbers.map((p) => p.replace(/\s/g, '')),
+    ...(contactEmail ? { email: contactEmail } : {}),
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Swiss Mall, Pirmam',

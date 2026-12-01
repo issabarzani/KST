@@ -1,7 +1,7 @@
 import { portfolio } from 'virtual:content';
 import type { Lang } from '@/lib/lang-context';
 import { about, sectorLabels, type L10n } from '@/lib/i18n';
-import { whatsappNumbers } from '@/lib/contact';
+import { contactEmail, whatsappNumbers } from '@/lib/contact';
 import { address, clientName, clientLocation } from '@/lib/localized';
 import { hvac, healthcare } from '@/lib/proposals';
 import { processSteps } from '@/lib/process';
@@ -106,11 +106,11 @@ export const kb: KbEntry[] = [
     title: l('پەیوەندی', 'Contact', 'التواصل', 'İletişim'),
     text: perLang(
       (g) =>
-        `${l('واتسئەپ', 'WhatsApp', 'واتساب', 'WhatsApp')[g]}: ${whatsappNumbers.join(' / ')}\n${addr[g]}\n${l(
-          'ئیمەیڵمان نییە؛ لە واتسئەپ یان فۆرمی پەیوەندییەوە نامە بنێرە.',
-          'We do not use email; message us on WhatsApp or through the contact form.',
-          'لا نستخدم البريد الإلكتروني؛ راسلنا على واتساب أو عبر نموذج التواصل.',
-          'E-posta kullanmıyoruz; bize WhatsApp\'tan veya iletişim formu aracılığıyla yazın.'
+        `${l('واتسئەپ', 'WhatsApp', 'واتساب', 'WhatsApp')[g]}: ${whatsappNumbers.join(' / ')}\n${l('ئیمەیڵ', 'Email', 'البريد الإلكتروني', 'E-posta')[g]}: ${contactEmail}\n${addr[g]}\n${l(
+          'دەتوانیت فۆرمی پەیوەندیش پڕ بکەیتەوە.',
+          'You can also fill in the contact form.',
+          'يمكنك أيضاً ملء نموذج التواصل.',
+          'İletişim formunu da doldurabilirsiniz.'
         )[g]}`
     ),
   },
